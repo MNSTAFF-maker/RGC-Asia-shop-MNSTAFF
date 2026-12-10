@@ -12,68 +12,88 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
 header{background:#101827;border-bottom:1px solid #29344a;position:sticky;top:0;z-index:5}
-.nav{max-width:1150px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--gold)}
-nav{display:flex;gap:22px;font-size:14px;color:#c4ccda}
+.nav{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:21px;font-weight:900}.logo span{color:var(--gold)}
+nav{display:flex;gap:17px;font-size:13px;color:#c4ccda}
 nav a:hover{color:var(--gold)}
-.hero{max-width:1150px;margin:35px auto 25px;padding:65px 30px;border:1px solid #35415b;border-radius:18px;background:radial-gradient(ellipse at 80% 20%,#533b18 0%,transparent 45%),linear-gradient(120deg,#18243a,#0c111d);text-align:center}
+.hero{max-width:1150px;margin:30px auto 20px;padding:60px 20px;border:1px solid #35415b;border-radius:18px;background:radial-gradient(ellipse at 80% 20%,#533b18 0%,transparent 45%),linear-gradient(120deg,#18243a,#0c111d);text-align:center}
 .tag{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:3px}
 h1{font-size:clamp(35px,7vw,65px);margin:18px 0 12px}
 h1 span{color:var(--gold)}
 .hero p{color:#c3ccda;line-height:1.7}
-.btn{display:inline-block;background:var(--gold);color:#17120a;padding:13px 23px;border-radius:7px;font-weight:bold;margin-top:15px}
-.wrap{max-width:1150px;margin:auto;padding:20px 22px 55px}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:35px 0 18px}
-.section-title h2{margin:0;font-size:24px}
+.btn{display:inline-block;background:var(--gold);color:#17120a;padding:12px 20px;border-radius:7px;font-weight:bold;margin-top:12px;border:0;cursor:pointer}
+.wrap{max-width:1150px;margin:auto;padding:15px 20px 50px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:32px 0 17px}
+.section-title h2{margin:0;font-size:23px}
 .section-title span{color:var(--gold);font-size:12px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.category{background:var(--panel);border:1px solid #29344a;border-radius:12px;padding:20px;text-align:center}
-.category b{display:block;margin-top:10px}
-.category .emoji{font-size:29px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.category{background:var(--panel);border:1px solid #29344a;border-radius:12px;padding:18px;text-align:center;cursor:pointer}
+.category:hover,.category.active{border-color:var(--gold);background:#202b40}
+.category b{display:block;margin-top:8px}
+.category .emoji{font-size:28px}
 .category small{color:var(--muted)}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--panel);border:1px solid #29344a;border-radius:13px;overflow:hidden}
-.card-top{height:125px;display:grid;place-items:center;background:linear-gradient(135deg,#202d45,#101827);font-size:45px}
-.card-body{padding:17px}
-.card h3{margin:0 0 9px;font-size:18px}
-.card p{font-size:13px;color:var(--muted);line-height:1.6;min-height:40px}
-.order{display:block;text-align:center;background:#25334a;color:white;padding:11px;border-radius:7px;font-size:13px;font-weight:bold;margin-top:15px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+input,select{background:#111a2a;border:1px solid #35415b;color:white;padding:13px;border-radius:8px;font-size:14px}
+input{flex:1;min-width:180px}
+select{min-width:145px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid #29344a;border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
+.card-top{height:115px;display:grid;place-items:center;background:linear-gradient(135deg,#202d45,#101827);font-size:42px}
+.card-top img{width:100%;height:100%;object-fit:contain}
+.card-body{padding:14px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 8px;font-size:16px;line-height:1.4}
+.card p{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0;flex:1}
+.price{font-size:19px;color:var(--gold);font-weight:bold;margin:10px 0}
+.order{display:block;text-align:center;background:#25334a;color:white;padding:11px;border-radius:7px;font-size:13px;font-weight:bold;margin-top:8px;border:0;cursor:pointer}
 .order:hover{background:var(--gold);color:#17120a}
-.notice{margin-top:30px;padding:18px;background:#171f30;border-left:3px solid var(--gold);color:#c6cedb;border-radius:7px;font-size:13px;line-height:1.7}
-.contact{text-align:center;padding:35px 20px;background:linear-gradient(120deg,#17243a,#111827);border:1px solid #303e55;border-radius:14px;margin-top:40px}
-.contact h2{margin-top:0}
-.contact-info{margin:22px auto 0;max-width:550px;text-align:left;line-height:2.2}
+.small-label{font-size:10px;color:#aebbd0;letter-spacing:1px;margin-bottom:7px}
+.members{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.member{background:var(--panel);border:1px solid #39445b;border-radius:13px;padding:20px}
+.member h3{margin:0 0 8px}
+.member p{color:var(--muted);font-size:13px;line-height:1.6}
+.member .price{font-size:23px}
+.cart{background:#131b2b;border:1px solid #4c4229;border-radius:13px;padding:20px;margin-top:35px}
+.cart h2{margin-top:0;color:var(--gold)}
+.cart-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #29344a;padding:10px 0;font-size:13px}
+.remove{color:#ff9c9c;background:none;border:0;cursor:pointer}
+.total{font-size:24px;color:var(--gold);font-weight:bold;margin:18px 0}
+.notice{margin-top:25px;padding:17px;background:#171f30;border-left:3px solid var(--gold);color:#c6cedb;border-radius:7px;font-size:13px;line-height:1.7}
+.contact{text-align:center;padding:30px 18px;background:linear-gradient(120deg,#17243a,#111827);border:1px solid #303e55;border-radius:14px;margin-top:35px}
+.contact-info{margin:20px auto 0;max-width:550px;text-align:left;line-height:2.2}
 .contact-info a{color:var(--gold);overflow-wrap:anywhere}
 .payment{margin-top:25px;padding:22px;background:#171f30;border:1px solid #5a4827;border-radius:12px;text-align:center}
 .payment h2{color:var(--gold);margin-top:0}
 .payment-email{font-size:17px;font-weight:bold;overflow-wrap:anywhere;color:#fff}
 .copy-btn{background:var(--gold);color:#17120a;border:0;padding:10px 17px;border-radius:6px;font-weight:bold;margin-top:12px;cursor:pointer}
-footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid #29344a;font-size:12px}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #29344a;font-size:12px}
+#status{color:var(--muted);font-size:13px;margin:12px 0}
 @media(max-width:650px){
-nav{gap:11px;font-size:12px}
-.nav{padding:14px}
-.logo{font-size:18px}
-.hero{margin:18px 12px;padding:45px 17px}
-.wrap{padding:12px 14px 40px}
+nav{gap:10px;font-size:11px}
+.nav{padding:13px}
+.logo{font-size:17px}
+.hero{margin:15px 10px;padding:42px 15px}
+.wrap{padding:10px 12px 35px}
 .categories{grid-template-columns:repeat(2,1fr)}
-.products{grid-template-columns:repeat(2,1fr);gap:10px}
-.card-top{height:100px}
-.card-body{padding:12px}
-.card h3{font-size:15px}
+.products{grid-template-columns:repeat(2,1fr);gap:9px}
+.members{grid-template-columns:1fr}
+.card-top{height:95px}
+.card-body{padding:10px}
+.card h3{font-size:14px}
 }
 @media(max-width:390px){.products{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <header>
 <div class="nav">
 <div class="logo">RGC <span>ASIA SHOP</span></div>
 <nav>
 <a href="#home">HOME</a>
-<a href="#products">SHOP</a>
+<a href="#products">SKINS</a>
+<a href="#ranks">RANKS</a>
+<a href="#cart">CART</a>
 <a href="#payment">PAYMENT</a>
-<a href="#contact">CONTACT</a>
 </nav>
 </div>
 </header>
@@ -87,80 +107,55 @@ nav{gap:11px;font-size:12px}
 </section>
 
 <main class="wrap">
+
 <div class="section-title">
 <h2>Shop Categories</h2>
 <span>MNSTAFF MARKETPLACE</span>
 </div>
 
-<div class="categories">
-<div class="category"><div class="emoji">🧸</div><b>Hero Skins</b><small>Premium skins</small></div>
-<div class="category"><div class="emoji">💰</div><b>RGDs</b><small>RGC digital currency</small></div>
-<div class="category"><div class="emoji">🏆</div><b>Global Ranks</b><small>Rank-related services</small></div>
-<div class="category"><div class="emoji">👑</div><b>Diamond Member</b><small>Premium membership</small></div>
-<div class="category"><div class="emoji">💎</div><b>LoD Patron</b><small>Patron membership</small></div>
-<div class="category"><div class="emoji">🎮</div><b>More Services</b><small>Other gaming services</small></div>
+<div class="categories" id="categories">
+<div class="category active" data-cat="all"><div class="emoji">🎮</div><b>All Products</b><small>All categories</small></div>
+<div class="category" data-cat="Strength"><div class="emoji">💪</div><b>Strength</b><small>Hero skins</small></div>
+<div class="category" data-cat="Agility"><div class="emoji">🏹</div><b>Agility</b><small>Hero skins</small></div>
+<div class="category" data-cat="Intelligence"><div class="emoji">🔮</div><b>Intelligence</b><small>Hero skins</small></div>
+<div class="category" data-cat="Courier"><div class="emoji">🪽</div><b>Courier</b><small>Courier skins</small></div>
+<div class="category" data-cat="Announcer"><div class="emoji">📢</div><b>Announcer</b><small>Announcer skins</small></div>
+<div class="category" data-cat="Effects"><div class="emoji">✨</div><b>Effects</b><small>Special effects</small></div>
+<div class="category" data-cat="Global Rank"><div class="emoji">🏆</div><b>Global Ranks</b><small>Rank services</small></div>
+<div class="category" data-cat="Membership"><div class="emoji">👑</div><b>Membership</b><small>Diamond & Patron</small></div>
 </div>
 
 <div class="section-title" id="products">
-<h2>Featured Services</h2>
-<span>RGC ASIA</span>
+<h2>Skin Collection</h2>
+<span id="productCount">Loading...</span>
 </div>
 
-<div class="products">
-<div class="card">
-<div class="card-top">🧸</div>
-<div class="card-body">
-<h3>Hero Skins</h3>
-<p>Browse available hero skins for RGC players.</p>
-<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
-</div>
-</div>
-
-<div class="card">
-<div class="card-top">💰</div>
-<div class="card-body">
-<h3>RGDs</h3>
-<p>RGC digital currency services and inquiries.</p>
-<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
-</div>
+<div class="controls">
+<input id="search" type="search" placeholder="Search skin name or ID...">
+<select id="sort">
+<option value="default">Default order</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
 </div>
 
-<div class="card">
-<div class="card-top">🏆</div>
-<div class="card-body">
-<h3>Global Ranks</h3>
-<p>Rank-related products and services.</p>
-<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
-</div>
+<div id="status">Skin catalog loading...</div>
+<div class="products" id="productGrid"></div>
+
+<div class="section-title" id="ranks">
+<h2>Global Ranks & Membership</h2>
+<span>1 MONTH</span>
 </div>
 
-<div class="card">
-<div class="card-top">👑</div>
-<div class="card-body">
-<h3>Diamond Member</h3>
-<p>Membership options and availability.</p>
-<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
-</div>
-</div>
+<div class="members" id="memberGrid"></div>
 
-<div class="card">
-<div class="card-top">💎</div>
-<div class="card-body">
-<h3>LoD Patron</h3>
-<p>LoD Patron membership services.</p>
-<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
-</div>
-</div>
-
-<div class="card">
-<div class="card-top">🎮</div>
-<div class="card-body">
-<h3>More Services</h3>
-<p>Contact us for other RGC services.</p>
-<a class="order" href="https://www.facebook.com/b.otgontulga.163664">CONTACT US →</a>
-</div>
-</div>
-</div>
+<section class="cart" id="cart">
+<h2>🛒 Your Shopping Cart</h2>
+<div id="cartItems">No products selected yet.</div>
+<div class="total">Total: $<span id="total">0.00</span></div>
+<button class="btn" onclick="sendOrder()">ORDER VIA WHATSAPP</button>
+<button class="order" onclick="clearCart()">CLEAR CART</button>
+</section>
 
 <div class="payment" id="payment">
 <h2>PAYMENT INFORMATION</h2>
@@ -172,7 +167,7 @@ nav{gap:11px;font-size:12px}
 
 <div class="notice">
 <strong>IMPORTANT NOTICE</strong><br>
-Product prices, availability and order details will be confirmed directly with MNSTAFF.
+Prices are displayed in USD. Please contact MNSTAFF to confirm availability and order details before payment.
 </div>
 
 <section class="contact" id="contact">
@@ -191,6 +186,7 @@ Product prices, availability and order details will be confirmed directly with M
 </div>
 <a class="btn" href="https://www.facebook.com/b.otgontulga.163664">MESSAGE ON FACEBOOK</a>
 </section>
+
 </main>
 
 <footer>
@@ -199,18 +195,224 @@ All rights reserved. © <span id="year"></span>
 </footer>
 
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
+const SOURCE="https://minergc.github.io/rgcskinshop/";
+const categories=["Strength","Agility","Intelligence","Courier","Announcer","Effects"];
+const rankProducts=[
+ {name:"Global Rank 1000",price:60,category:"Global Rank",detail:"1 Month • Avatar animation • Host, Swap, Open, Kick • Custom nickname and rank color"},
+ {name:"Global Rank 1500",price:80,category:"Global Rank",detail:"1 Month • Avatar animation • Host, Swap, Open, Kick • Rank protection • Custom nickname and rank color"},
+ {name:"Global Rank 2000",price:100,category:"Global Rank",detail:"1 Month • Avatar animation • Host, Swap, Open, Kick • Protection • Custom nickname and rank color"},
+ {name:"Global Rank 3000",price:150,category:"Global Rank",detail:"1 Month • Avatar animation • Host, Swap, Open, Kick • Protection • Custom nickname and rank color"},
+ {name:"Diamond Member",price:20,category:"Membership",detail:"1 Month • Avatar animation • Custom nickname and rank-title color • Host access • All RGC channels"},
+ {name:"Patron / LoD Patron",price:15,category:"Membership",detail:"1 Month • Purple nickname color • Host access • LoD SA & LoD Asia"}
+];
+
+let products=[];
+let cart=[];
+let activeCategory="all";
+
+const grid=document.getElementById("productGrid");
+
+function money(n){return "$"+Number(n).toFixed(2)}
+
+function addCard(item){
+ const card=document.createElement("div");
+ card.className="card";
+ const top=document.createElement("div");
+ top.className="card-top";
+ top.textContent="🎮";
+ if(item.image){
+  const img=document.createElement("img");
+  img.src=item.image;
+  img.alt=item.name;
+  img.onerror=()=>{img.remove();top.textContent="🎮"};
+  top.textContent="";
+  top.appendChild(img);
+ }
+ const body=document.createElement("div");
+ body.className="card-body";
+ const label=document.createElement("div");
+ label.className="small-label";
+ label.textContent=item.category.toUpperCase();
+ const title=document.createElement("h3");
+ title.textContent=item.name;
+ const desc=document.createElement("p");
+ desc.textContent=item.detail||"RGC Skin Shop collection";
+ const price=document.createElement("div");
+ price.className="price";
+ price.textContent=item.priceText||money(item.price);
+ const btn=document.createElement("button");
+ btn.className="order";
+ btn.textContent="ADD TO CART +";
+ btn.onclick=()=>addToCart(item);
+ body.append(label,title,desc,price,btn);
+ card.append(top,body);
+ return card;
+}
+
+function renderProducts(){
+ grid.innerHTML="";
+ const term=document.getElementById("search").value.toLowerCase().trim();
+ let list=products.filter(p=>
+  (activeCategory==="all"||p.category===activeCategory)&&
+  (p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term))
+ );
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ list.forEach(p=>grid.appendChild(addCard(p)));
+ document.getElementById("productCount").textContent=list.length+" PRODUCTS";
+ if(!list.length)grid.innerHTML="<p>No products found.</p>";
+}
+
+function addToCart(item){
+ const existing=cart.find(x=>x.name===item.name);
+ if(existing)existing.qty++;
+ else cart.push({...item,qty:1});
+ renderCart();
+}
+
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ box.innerHTML="";
+ if(!cart.length){box.textContent="No products selected yet.";document.getElementById("total").textContent="0.00";return}
+ let total=0;
+ cart.forEach((item,index)=>{
+  total+=item.price*item.qty;
+  const row=document.createElement("div");
+  row.className="cart-row";
+  const name=document.createElement("span");
+  name.textContent=item.name+" × "+item.qty;
+  const right=document.createElement("span");
+  right.textContent=money(item.price*item.qty)+" ";
+  const remove=document.createElement("button");
+  remove.className="remove";
+  remove.textContent="REMOVE";
+  remove.onclick=()=>{cart.splice(index,1);renderCart()};
+  right.appendChild(remove);
+  row.append(name,right);
+  box.appendChild(row);
+ });
+ document.getElementById("total").textContent=total.toFixed(2);
+}
+
+function clearCart(){cart=[];renderCart()}
+
+function sendOrder(){
+ if(!cart.length){alert("Please add products to your cart first.");return}
+ let lines=cart.map(x=>x.name+" x"+x.qty+" - "+money(x.price*x.qty));
+ let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ let message="Hello MNSTAFF! I want to order:\n"+lines.join("\n")+"\nTotal: "+money(total);
+ window.open("https://wa.me/97699339681?text="+encodeURIComponent(message),"_blank");
+}
+
+function renderMembers(){
+ const box=document.getElementById("memberGrid");
+ rankProducts.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="member";
+  const title=document.createElement("h3");
+  title.textContent=item.name;
+  const desc=document.createElement("p");
+  desc.textContent=item.detail;
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=money(item.price)+" / MONTH";
+  const btn=document.createElement("button");
+  btn.className="order";
+  btn.textContent="ADD TO CART +";
+  btn.onclick=()=>addToCart(item);
+  card.append(title,desc,price,btn);
+  box.appendChild(card);
+ });
+}
+
+async function loadCategory(category){
+ const url=SOURCE+category+"/";
+ const response=await fetch(url);
+ if(!response.ok)throw new Error("Could not load "+category);
+ const html=await response.text();
+ const doc=new DOMParser().parseFromString(html,"text/html");
+ const found=[];
+ doc.querySelectorAll("h3").forEach(h=>{
+  const name=h.textContent.trim();
+  if(!name)return;
+  let node=h;
+  let text="";
+  for(let i=0;i<7&&node;i++,node=node.parentElement){
+   text=node.innerText||node.textContent||"";
+   if(/\$\s*\d/.test(text))break;
+  }
+  const priceMatch=text.match(/\$\s*(\d+(?:\.\d+)?)/);
+  if(!priceMatch)return;
+  const price=Number(priceMatch[1]);
+  if(!Number.isFinite(price))return;
+  let image="";
+  let parent=h.parentElement;
+  for(let i=0;i<5&&parent&&!image;i++,parent=parent.parentElement){
+   const img=parent.querySelector("img");
+   if(img&&img.src&&!/unavailable|placeholder/i.test(img.src))image=img.src;
+  }
+  const detail=text.replace(/\s+/g," ").slice(0,230);
+  found.push({name,price,priceText:money(price),category,detail,image});
+ });
+ return found;
+}
+
+async function loadCatalog(){
+ products=[];
+ let failed=[];
+ for(const category of categories){
+  try{
+   const items=await loadCategory(category);
+   products.push(...items);
+  }catch(e){failed.push(category)}
+  document.getElementById("status").textContent=
+   "Loading catalog... "+products.length+" products found";
+ }
+ const unique=new Map();
+ products.forEach(p=>unique.set(p.category+"|"+p.name,p));
+ products=Array.from(unique.values());
+ renderProducts();
+ const status=document.getElementById("status");
+ if(failed.length){
+  status.textContent="Some catalog pages could not load. Open the original category links below.";
+ }else{
+  status.textContent=products.length+" products loaded from the original catalog.";
+ }
+}
+
+document.querySelectorAll(".category").forEach(el=>{
+ el.addEventListener("click",()=>{
+  document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+  el.classList.add("active");
+  activeCategory=el.dataset.cat;
+  if(activeCategory==="Global Rank"||activeCategory==="Membership"){
+   document.getElementById("ranks").scrollIntoView({behavior:"smooth"});
+  }else{
+   renderProducts();
+   document.getElementById("products").scrollIntoView({behavior:"smooth"});
+  }
+ });
+});
+
+document.getElementById("search").addEventListener("input",renderProducts);
+document.getElementById("sort").addEventListener("change",renderProducts);
 
 function copyPaypal(){
  const email="Saginapraj@outlook.com";
- if(navigator.clipboard && window.isSecureContext){
+ if(navigator.clipboard&&window.isSecureContext){
   navigator.clipboard.writeText(email).then(()=>{
    document.getElementById("copyMessage").textContent="PayPal email copied!";
-  });
+  }).catch(()=>{document.getElementById("copyMessage").textContent=email});
  }else{
   document.getElementById("copyMessage").textContent=email;
  }
 }
+
+document.getElementById("year").textContent=new Date().getFullYear();
+renderMembers();
+renderCart();
+loadCatalog();
 </script>
 </body>
 </html>
