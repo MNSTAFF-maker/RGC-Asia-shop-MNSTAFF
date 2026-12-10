@@ -1,468 +1,216 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b12">
-<title>RGC ASIA SHOP | MNSTAFF</title>
-
+<meta name="theme-color" content="#090d16">
+<title>RGC Asia Shop | MNSTAFF</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- background:#080b12;
- color:#f4f4f4;
- font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+:root{--bg:#090d16;--panel:#131b2b;--gold:#e9bd55;--text:#f5f6fa;--muted:#9ba8bd}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{background:#101827;border-bottom:1px solid #29344a;position:sticky;top:0;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:22px;font-size:14px;color:#c4ccda}
+nav a:hover{color:var(--gold)}
+.hero{max-width:1150px;margin:35px auto 25px;padding:65px 30px;border:1px solid #35415b;border-radius:18px;background:radial-gradient(ellipse at 80% 20%,#533b18 0%,transparent 45%),linear-gradient(120deg,#18243a,#0c111d);text-align:center}
+.tag{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(35px,7vw,65px);margin:18px 0 12px}
+h1 span{color:var(--gold)}
+.hero p{color:#c3ccda;line-height:1.7}
+.btn{display:inline-block;background:var(--gold);color:#17120a;padding:13px 23px;border-radius:7px;font-weight:bold;margin-top:15px}
+.wrap{max-width:1150px;margin:auto;padding:20px 22px 55px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:35px 0 18px}
+.section-title h2{margin:0;font-size:24px}
+.section-title span{color:var(--gold);font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.category{background:var(--panel);border:1px solid #29344a;border-radius:12px;padding:20px;text-align:center}
+.category b{display:block;margin-top:10px}
+.category .emoji{font-size:29px}
+.category small{color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid #29344a;border-radius:13px;overflow:hidden}
+.card-top{height:125px;display:grid;place-items:center;background:linear-gradient(135deg,#202d45,#101827);font-size:45px}
+.card-body{padding:17px}
+.card h3{margin:0 0 9px;font-size:18px}
+.card p{font-size:13px;color:var(--muted);line-height:1.6;min-height:40px}
+.order{display:block;text-align:center;background:#25334a;color:white;padding:11px;border-radius:7px;font-size:13px;font-weight:bold;margin-top:15px}
+.order:hover{background:var(--gold);color:#17120a}
+.notice{margin-top:30px;padding:18px;background:#171f30;border-left:3px solid var(--gold);color:#c6cedb;border-radius:7px;font-size:13px;line-height:1.7}
+.contact{text-align:center;padding:35px 20px;background:linear-gradient(120deg,#17243a,#111827);border:1px solid #303e55;border-radius:14px;margin-top:40px}
+.contact h2{margin-top:0}
+.contact-info{margin:22px auto 0;max-width:550px;text-align:left;line-height:2.2}
+.contact-info a{color:var(--gold);overflow-wrap:anywhere}
+.payment{margin-top:25px;padding:22px;background:#171f30;border:1px solid #5a4827;border-radius:12px;text-align:center}
+.payment h2{color:var(--gold);margin-top:0}
+.payment-email{font-size:17px;font-weight:bold;overflow-wrap:anywhere;color:#fff}
+.copy-btn{background:var(--gold);color:#17120a;border:0;padding:10px 17px;border-radius:6px;font-weight:bold;margin-top:12px;cursor:pointer}
+footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid #29344a;font-size:12px}
+@media(max-width:650px){
+nav{gap:11px;font-size:12px}
+.nav{padding:14px}
+.logo{font-size:18px}
+.hero{margin:18px 12px;padding:45px 17px}
+.wrap{padding:12px 14px 40px}
+.categories{grid-template-columns:repeat(2,1fr)}
+.products{grid-template-columns:repeat(2,1fr);gap:10px}
+.card-top{height:100px}
+.card-body{padding:12px}
+.card h3{font-size:15px}
 }
-
-header{
- background:#101725;
- border-bottom:1px solid #b9913e;
- padding:22px 15px;
- text-align:center;
-}
-
-.logo{
- font-size:clamp(25px,6vw,38px);
- font-weight:900;
- letter-spacing:3px;
- color:#e9bd58;
-}
-
-.logo span{color:white}
-
-.tag{
- font-size:11px;
- letter-spacing:5px;
- color:#9da9bb;
- margin-top:8px;
-}
-
-.hero{
- text-align:center;
- padding:65px 15px 45px;
- background:radial-gradient(ellipse at center,#1d2b40,#080b12 75%);
-}
-
-.hero small{
- color:#e9bd58;
- letter-spacing:4px;
-}
-
-.hero h1{
- font-size:clamp(30px,7vw,55px);
- margin:18px 0;
-}
-
-.hero h1 span{color:#e9bd58}
-
-.hero p{
- color:#aab5c5;
- line-height:1.8;
-}
-
-.line{
- width:100px;
- height:4px;
- background:#e9bd58;
- margin:25px auto;
-}
-
-.search{
- width:90%;
- max-width:540px;
- margin:20px auto;
- display:block;
- padding:17px;
- border-radius:9px;
- background:#111c2d;
- border:1px solid #39465a;
- color:white;
- font-size:16px;
- outline:none;
-}
-
-.search:focus{border-color:#e9bd58}
-
-.categories{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:10px;
- padding:25px 12px;
-}
-
-.categories button{
- background:#121d2e;
- border:1px solid #34445c;
- color:#ddd;
- padding:13px 17px;
- border-radius:7px;
- cursor:pointer;
- font-weight:bold;
-}
-
-.categories button.active,
-.categories button:hover{
- background:#d4a844;
- color:#111;
-}
-
-.section-title{
- text-align:center;
- padding:30px 10px;
- color:#e9bd58;
- font-size:25px;
- letter-spacing:3px;
-}
-
-.products{
- max-width:1200px;
- margin:auto;
- padding:15px;
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-
-.product{
- background:#111a29;
- border:1px solid #27364b;
- border-radius:12px;
- overflow:hidden;
- transition:.25s;
-}
-
-.product:hover{
- transform:translateY(-5px);
- border-color:#d4a844;
- box-shadow:0 10px 30px #0008;
-}
-
-.art{
- height:210px;
- background:linear-gradient(145deg,#293e5c,#101725);
- display:flex;
- align-items:center;
- justify-content:center;
- position:relative;
- overflow:hidden;
-}
-
-.art img{
- width:100%;
- height:100%;
- object-fit:contain;
- padding:8px;
-}
-
-.placeholder{
- color:#e9bd58;
- font-size:25px;
- font-weight:900;
- letter-spacing:4px;
-}
-
-.art small{
- position:absolute;
- bottom:9px;
- left:9px;
- background:#080b12cc;
- color:#e9bd58;
- padding:6px 9px;
- border-radius:4px;
- font-size:10px;
- letter-spacing:2px;
-}
-
-.details{padding:17px}
-
-.details h3{
- font-size:18px;
- margin-bottom:10px;
-}
-
-.type{
- font-size:11px;
- color:#9baabd;
- letter-spacing:2px;
-}
-
-.price{
- color:#e9bd58;
- font-size:20px;
- font-weight:bold;
- margin:17px 0;
-}
-
-.order{
- display:block;
- text-align:center;
- padding:13px;
- background:#d4a844;
- color:#111;
- text-decoration:none;
- border-radius:6px;
- font-weight:bold;
- font-size:13px;
-}
-
-.order:hover{background:#f1ce79}
-
-.empty{
- text-align:center;
- color:#aaa;
- padding:50px 10px;
- grid-column:1/-1;
-}
-
-footer{
- margin-top:60px;
- padding:35px 15px;
- text-align:center;
- background:#101725;
- border-top:1px solid #a9873e;
- color:#aab5c5;
- line-height:2;
-}
-
-footer strong{color:#e9bd58}
-
-footer a{
- color:#e9bd58;
- text-decoration:none;
-}
-
-@media(max-width:480px){
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
- .art{height:155px}
- .details{padding:12px}
- .details h3{font-size:15px}
- .price{font-size:17px}
- .order{font-size:11px;padding:11px 5px}
- .categories button{padding:11px 12px;font-size:12px}
-}
+@media(max-width:390px){.products{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="logo">RGC <span>ASIA</span> SHOP</div>
- <div class="tag">MNSTAFF • ASIA WIDE</div>
+<div class="nav">
+<div class="logo">RGC <span>ASIA SHOP</span></div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#products">SHOP</a>
+<a href="#payment">PAYMENT</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</div>
 </header>
 
-<section class="hero">
- <small>ASIA WIDE GAMING SHOP</small>
-
- <h1>UPGRADE YOUR <span>GAME</span></h1>
-
- <p>
- Premium Warcraft III Skins & Gaming Items<br>
- Choose your style. Build your identity.
- </p>
-
- <div class="line"></div>
-
- <input
- id="search"
- class="search"
- placeholder="Search skins and products..."
- oninput="render()"
- >
+<section class="hero" id="home">
+<div class="tag">YOUR TRUSTED RGC MARKETPLACE</div>
+<h1>RGC ASIA <span>SHOP</span></h1>
+<p>Premium Gaming Services & Digital Memberships</p>
+<p>Welcome to MNSTAFF official shop.</p>
+<a class="btn" href="#products">EXPLORE SHOP →</a>
 </section>
 
-<nav class="categories" id="categories"></nav>
+<main class="wrap">
+<div class="section-title">
+<h2>Shop Categories</h2>
+<span>MNSTAFF MARKETPLACE</span>
+</div>
 
-<h2 class="section-title" id="heading">
- ALL PRODUCTS
-</h2>
+<div class="categories">
+<div class="category"><div class="emoji">🧸</div><b>Hero Skins</b><small>Premium skins</small></div>
+<div class="category"><div class="emoji">💰</div><b>RGDs</b><small>RGC digital currency</small></div>
+<div class="category"><div class="emoji">🏆</div><b>Global Ranks</b><small>Rank-related services</small></div>
+<div class="category"><div class="emoji">👑</div><b>Diamond Member</b><small>Premium membership</small></div>
+<div class="category"><div class="emoji">💎</div><b>LoD Patron</b><small>Patron membership</small></div>
+<div class="category"><div class="emoji">🎮</div><b>More Services</b><small>Other gaming services</small></div>
+</div>
 
-<main class="products" id="products"></main>
+<div class="section-title" id="products">
+<h2>Featured Services</h2>
+<span>RGC ASIA</span>
+</div>
+
+<div class="products">
+<div class="card">
+<div class="card-top">🧸</div>
+<div class="card-body">
+<h3>Hero Skins</h3>
+<p>Browse available hero skins for RGC players.</p>
+<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">💰</div>
+<div class="card-body">
+<h3>RGDs</h3>
+<p>RGC digital currency services and inquiries.</p>
+<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">🏆</div>
+<div class="card-body">
+<h3>Global Ranks</h3>
+<p>Rank-related products and services.</p>
+<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">👑</div>
+<div class="card-body">
+<h3>Diamond Member</h3>
+<p>Membership options and availability.</p>
+<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">💎</div>
+<div class="card-body">
+<h3>LoD Patron</h3>
+<p>LoD Patron membership services.</p>
+<a class="order" href="https://www.facebook.com/b.otgontulga.163664">ORDER NOW →</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-top">🎮</div>
+<div class="card-body">
+<h3>More Services</h3>
+<p>Contact us for other RGC services.</p>
+<a class="order" href="https://www.facebook.com/b.otgontulga.163664">CONTACT US →</a>
+</div>
+</div>
+</div>
+
+<div class="payment" id="payment">
+<h2>PAYMENT INFORMATION</h2>
+<p>PayPal Payment Email</p>
+<div class="payment-email" id="paypalEmail">Saginapraj@outlook.com</div>
+<button class="copy-btn" onclick="copyPaypal()">COPY PAYPAL EMAIL</button>
+<p id="copyMessage" style="color:#9ba8bd;font-size:12px"></p>
+</div>
+
+<div class="notice">
+<strong>IMPORTANT NOTICE</strong><br>
+Product prices, availability and order details will be confirmed directly with MNSTAFF.
+</div>
+
+<section class="contact" id="contact">
+<div class="tag">NEED HELP?</div>
+<h2>CONTACT MNSTAFF</h2>
+<p>Need help or want to order?</p>
+<div class="contact-info">
+<strong>Email:</strong>
+<a href="mailto:MNStaff.RankedGaming@gmail.com">MNStaff.RankedGaming@gmail.com</a><br>
+<strong>WhatsApp:</strong>
+<a href="https://wa.me/97699339681">+976 99339681</a><br>
+<strong>Discord:</strong>
+<a href="https://discord.com/users/1509482972653293600">MNSTAFF Discord Profile</a><br>
+<strong>Facebook:</strong>
+<a href="https://www.facebook.com/b.otgontulga.163664">MNSTAFF Facebook</a>
+</div>
+<a class="btn" href="https://www.facebook.com/b.otgontulga.163664">MESSAGE ON FACEBOOK</a>
+</section>
+</main>
 
 <footer>
- <strong>RGC ASIA SHOP MNSTAFF</strong><br>
- ASIA WIDE • WARCRAFT III • DOTA<br>
- WhatsApp: +976 99339681<br>
- <a href="https://www.facebook.com/b.otgontulga.163664" target="_blank">
- FACEBOOK • MNSTAFF
- </a><br>
- © 2026 MNSTAFF
+<strong>RGC Asia Shop – MNSTAFF</strong><br>
+All rights reserved. © <span id="year"></span>
 </footer>
 
 <script>
+document.getElementById("year").textContent=new Date().getFullYear();
 
-const whatsapp="97699339681";
-
-const categories=[
-"ALL",
-"STRENGTH",
-"AGILITY",
-"INTELLIGENCE",
-"EFFECTS",
-"COURIER",
-"ANNOUNCER",
-"RANK",
-"GLOBAL RANK"
-];
-
-// БҮТЭЭГДЭХҮҮНИЙ МЭДЭЭЛЭЛ
-
-const items=[
-
-{
-name:"Strength Collection",
-category:"STRENGTH",
-price:"Үнэ асуух",
-image:""
-},
-
-{
-name:"Agility Collection",
-category:"AGILITY",
-price:"Үнэ асуух",
-image:""
-},
-
-{
-name:"Intelligence Collection",
-category:"INTELLIGENCE",
-price:"Үнэ асуух",
-image:""
-},
-
-{
-name:"Premium Effects",
-category:"EFFECTS",
-price:"Үнэ асуух",
-image:""
-},
-
-{
-name:"Special Courier",
-category:"COURIER",
-price:"Үнэ асуух",
-image:""
-},
-
-{
-name:"Announcer Pack",
-category:"ANNOUNCER",
-price:"Үнэ асуух",
-image:""
-},
-
-{
-name:"Rank Upgrade",
-category:"RANK",
-price:"Үнэ асуух",
-image:""
-},
-
-{
-name:"Global Rank",
-category:"GLOBAL RANK",
-price:"Үнэ асуух",
-image:""
+function copyPaypal(){
+ const email="Saginapraj@outlook.com";
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(email).then(()=>{
+   document.getElementById("copyMessage").textContent="PayPal email copied!";
+  });
+ }else{
+  document.getElementById("copyMessage").textContent=email;
+ }
 }
-
-];
-
-let current="ALL";
-
-function choose(category){
-
-current=category;
-
-document.getElementById("heading").textContent=
-category==="ALL"?"ALL PRODUCTS":category;
-
-render();
-
-}
-
-function render(){
-
-const search=document
-.getElementById("search")
-.value.toLowerCase();
-
-document.getElementById("categories").innerHTML=
-categories.map(c=>`
-
-<button
-class="${current===c?'active':''}"
-onclick="choose('${c}')">
-${c}
-</button>
-
-`).join("");
-
-const filtered=items.filter(p=>
-
-(current==="ALL"||p.category===current)&&
-
-(p.name.toLowerCase().includes(search)||
-p.category.toLowerCase().includes(search))
-
-);
-
-document.getElementById("products").innerHTML=
-
-filtered.length?
-
-filtered.map((p,i)=>`
-
-<article class="product">
-
-<div class="art">
-
-${p.image?
-`<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`
-:''}
-
-<div class="placeholder" style="display:${p.image?'none':'block'}">
-RGC
-</div>
-
-<small>${p.category}</small>
-
-</div>
-
-<div class="details">
-
-<h3>${p.name}</h3>
-
-<div class="type">${p.category}</div>
-
-<div class="price">${p.price}</div>
-
-<a
-class="order"
-target="_blank"
-rel="noopener"
-href="https://wa.me/${whatsapp}?text=${encodeURIComponent('Hello MNSTAFF! I want to order '+p.name)}">
-
-ORDER VIA WHATSAPP
-
-</a>
-
-</div>
-
-</article>
-
-`).join("")
-
-:
-
-'<div class="empty">No products found.</div>';
-
-}
-
-render();
-
 </script>
-
 </body>
 </html>
