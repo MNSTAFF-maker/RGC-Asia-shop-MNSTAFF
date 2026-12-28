@@ -74,7 +74,6 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #2
 <div class="logo">RGC <span>ASIA SHOP</span></div>
 <nav><a href="#home">HOME</a><a href="#products">SKINS</a><a href="#ranks">RANKS</a><a href="#cart">CART</a><a href="#payment">PAYMENT</a></nav>
 </div></header>
-
 <section class="hero" id="home">
 <div class="tag">YOUR TRUSTED RGC MARKETPLACE</div>
 <h1>RGC ASIA <span>SHOP</span></h1>
@@ -82,7 +81,6 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #2
 <p>Welcome to MNSTAFF official shop.</p>
 <a class="btn" href="#products">EXPLORE SHOP →</a>
 </section>
-
 <main class="wrap">
 <div class="section-title"><h2>Shop Categories</h2><span>MNSTAFF MARKETPLACE</span></div>
 <div class="categories" id="categories">
@@ -96,7 +94,6 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #2
 <div class="category" data-cat="Global Rank"><div class="emoji">🏆</div><b>Global Ranks</b><small>Rank services</small></div>
 <div class="category" data-cat="Membership"><div class="emoji">👑</div><b>Membership</b><small>Diamond & Patron</small></div>
 </div>
-
 <div class="section-title" id="products"><h2>Skin Collection</h2><span id="productCount">Loading...</span></div>
 <div class="controls">
 <input id="search" type="search" placeholder="Search skin name or ID...">
@@ -106,12 +103,10 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #2
 <option value="high">Price: High to Low</option>
 </select>
 </div>
-<div id="status">Connecting to original skin catalog...</div>
+<div id="status">Loading original RGC skin catalog...</div>
 <div class="products" id="productGrid"></div>
-
 <div class="section-title" id="ranks"><h2>Global Ranks & Membership</h2><span>1 MONTH</span></div>
 <div class="members" id="memberGrid"></div>
-
 <section class="cart" id="cart">
 <h2>🛒 Your Shopping Cart</h2>
 <div id="cartItems">No products selected yet.</div>
@@ -119,7 +114,6 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #2
 <button class="btn" onclick="sendOrder()">ORDER VIA WHATSAPP</button>
 <button class="order" onclick="clearCart()">CLEAR CART</button>
 </section>
-
 <div class="payment" id="payment">
 <h2>PAYMENT INFORMATION</h2>
 <p>PayPal Payment Email</p>
@@ -127,12 +121,10 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #2
 <button class="copy-btn" onclick="copyPaypal()">COPY PAYPAL EMAIL</button>
 <p id="copyMessage" style="color:#9ba8bd;font-size:12px"></p>
 </div>
-
 <div class="notice">
 <strong>IMPORTANT NOTICE</strong><br>
 Prices are displayed in USD. For purchases over $40, choose one additional free skin. Contact MNSTAFF to confirm availability before payment.
 </div>
-
 <section class="contact" id="contact">
 <div class="tag">NEED HELP?</div><h2>CONTACT MNSTAFF</h2>
 <p>Need help or want to order?</p>
@@ -146,13 +138,10 @@ Prices are displayed in USD. For purchases over $40, choose one additional free 
 </section>
 </main>
 <footer><strong>RGC Asia Shop – MNSTAFF</strong><br>All rights reserved. © <span id="year"></span></footer>
-
 <script>
 "use strict";
-
 const SOURCE="https://rgcskinshop.github.io/";
 const categories=["Strength","Agility","Intelligence","Courier","Announcer","Effects"];
-
 const rankProducts=[
 {name:"Global Rank 1000",price:60,category:"Global Rank",detail:"1 Month • Avatar animation • Host, Swap, Open, Kick • Custom nickname and rank color"},
 {name:"Global Rank 1500",price:80,category:"Global Rank",detail:"1 Month • Avatar animation • Host, Swap, Open, Kick • Rank protection • Custom nickname and rank color"},
@@ -161,109 +150,50 @@ const rankProducts=[
 {name:"Diamond Member",price:20,category:"Membership",detail:"1 Month • Avatar animation • Custom nickname and rank-title color • Host access • All RGC channels"},
 {name:"Patron / LoD Patron",price:15,category:"Membership",detail:"1 Month • Purple nickname color • Host access • LoD SA & LoD Asia"}
 ];
-
 let products=[],cart=[],activeCategory="all";
 const grid=document.getElementById("productGrid");
-
 function money(n){return "$"+Number(n||0).toFixed(2)}
-
 function addCard(item){
- const card=document.createElement("div");
- card.className="card";
- const top=document.createElement("div");
- top.className="card-top";
- top.textContent="🎮";
-
+ const card=document.createElement("div");card.className="card";
+ const top=document.createElement("div");top.className="card-top";top.textContent="🎮";
  if(item.image){
-  const img=document.createElement("img");
-  img.src=item.image;
-  img.alt=item.name;
-  img.loading="lazy";
-  img.onerror=()=>{img.remove();top.textContent="🎮"};
-  top.textContent="";
-  top.appendChild(img);
+  const img=document.createElement("img");img.src=item.image;img.alt=item.name;img.loading="lazy";
+  img.onerror=()=>{img.remove();top.textContent="Original image unavailable";top.style.color="#9ba8bd";top.style.fontSize="12px"};
+  top.textContent="";top.appendChild(img);
  }
-
- const body=document.createElement("div");
- body.className="card-body";
- const label=document.createElement("div");
- label.className="small-label";
- label.textContent=(item.category||"Skin").toUpperCase();
- const title=document.createElement("h3");
- title.textContent=item.name;
- const desc=document.createElement("p");
- desc.textContent=item.detail||"RGC Skin Collection";
- const price=document.createElement("div");
- price.className="price";
- price.textContent=item.priceText||money(item.price);
- const btn=document.createElement("button");
- btn.className="order";
- btn.textContent="ADD TO CART +";
- btn.onclick=()=>addToCart(item);
-
- body.append(label,title,desc,price,btn);
- card.append(top,body);
- return card;
+ const body=document.createElement("div");body.className="card-body";
+ const label=document.createElement("div");label.className="small-label";label.textContent=(item.category||"Skin").toUpperCase();
+ const title=document.createElement("h3");title.textContent=item.name;
+ const desc=document.createElement("p");desc.textContent=item.detail||"RGC Skin Collection";
+ const price=document.createElement("div");price.className="price";price.textContent=item.priceText||money(item.price);
+ const btn=document.createElement("button");btn.className="order";btn.textContent="ADD TO CART +";btn.onclick=()=>addToCart(item);
+ body.append(label,title,desc,price,btn);card.append(top,body);return card;
 }
-
 function renderProducts(){
- grid.innerHTML="";
- const term=document.getElementById("search").value.toLowerCase().trim();
-
- let list=products.filter(p=>
-  (activeCategory==="all"||p.category===activeCategory)&&
-  (p.name.toLowerCase().includes(term)||
-   String(p.id||"").includes(term)||
-   p.category.toLowerCase().includes(term))
- );
-
+ grid.innerHTML="";const term=document.getElementById("search").value.toLowerCase().trim();
+ let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(p.name.toLowerCase().includes(term)||String(p.id||"").includes(term)||p.category.toLowerCase().includes(term)));
  const sort=document.getElementById("sort").value;
  if(sort==="low")list.sort((a,b)=>a.price-b.price);
  if(sort==="high")list.sort((a,b)=>b.price-a.price);
-
  list.forEach(p=>grid.appendChild(addCard(p)));
  document.getElementById("productCount").textContent=list.length+" PRODUCTS";
-
  if(!list.length)grid.innerHTML="<p>No products found in this category.</p>";
 }
-
-function addToCart(item){
- const found=cart.find(x=>x.name===item.name);
- if(found)found.qty++;
- else cart.push({...item,qty:1});
- renderCart();
-}
-
+function addToCart(item){const found=cart.find(x=>x.name===item.name);if(found)found.qty++;else cart.push({...item,qty:1});renderCart()}
 function renderCart(){
- const box=document.getElementById("cartItems");
- box.innerHTML="";
- if(!cart.length){
-  box.textContent="No products selected yet.";
-  document.getElementById("total").textContent="0.00";
-  return;
- }
+ const box=document.getElementById("cartItems");box.innerHTML="";
+ if(!cart.length){box.textContent="No products selected yet.";document.getElementById("total").textContent="0.00";return}
  let total=0;
  cart.forEach((item,index)=>{
-  total+=item.price*item.qty;
-  const row=document.createElement("div");
-  row.className="cart-row";
-  const name=document.createElement("span");
-  name.textContent=item.name+" × "+item.qty;
-  const right=document.createElement("span");
-  right.textContent=money(item.price*item.qty)+" ";
-  const remove=document.createElement("button");
-  remove.className="remove";
-  remove.textContent="REMOVE";
-  remove.onclick=()=>{cart.splice(index,1);renderCart()};
-  right.appendChild(remove);
-  row.append(name,right);
-  box.appendChild(row);
+  total+=item.price*item.qty;const row=document.createElement("div");row.className="cart-row";
+  const name=document.createElement("span");name.textContent=item.name+" × "+item.qty;
+  const right=document.createElement("span");right.textContent=money(item.price*item.qty)+" ";
+  const remove=document.createElement("button");remove.className="remove";remove.textContent="REMOVE";remove.onclick=()=>{cart.splice(index,1);renderCart()};
+  right.appendChild(remove);row.append(name,right);box.appendChild(row);
  });
  document.getElementById("total").textContent=total.toFixed(2);
 }
-
 function clearCart(){cart=[];renderCart()}
-
 function sendOrder(){
  if(!cart.length){alert("Please add products to your cart first.");return}
  const lines=cart.map(x=>x.name+" x"+x.qty+" - "+money(x.price*x.qty));
@@ -272,185 +202,94 @@ function sendOrder(){
  const message="Hello MNSTAFF! I want to order:\n"+lines.join("\n")+"\nTotal: "+money(total)+freeOffer;
  window.open("https://wa.me/97699339681?text="+encodeURIComponent(message),"_blank");
 }
-
 function renderMembers(){
- const box=document.getElementById("memberGrid");
- box.innerHTML="";
+ const box=document.getElementById("memberGrid");box.innerHTML="";
  rankProducts.forEach(item=>{
-  const card=document.createElement("div");
-  card.className="member";
-  const title=document.createElement("h3");
-  title.textContent=item.name;
-  const desc=document.createElement("p");
-  desc.textContent=item.detail;
-  const price=document.createElement("div");
-  price.className="price";
-  price.textContent=money(item.price)+" / MONTH";
-  const btn=document.createElement("button");
-  btn.className="order";
-  btn.textContent="ADD TO CART +";
-  btn.onclick=()=>addToCart(item);
-  card.append(title,desc,price,btn);
-  box.appendChild(card);
+  const card=document.createElement("div");card.className="member";
+  const title=document.createElement("h3");title.textContent=item.name;
+  const desc=document.createElement("p");desc.textContent=item.detail;
+  const price=document.createElement("div");price.className="price";price.textContent=money(item.price)+" / MONTH";
+  const btn=document.createElement("button");btn.className="order";btn.textContent="ADD TO CART +";btn.onclick=()=>addToCart(item);
+  card.append(title,desc,price,btn);box.appendChild(card);
  });
 }
-
-/* Try several public CORS relays to retrieve the source catalog. */
 async function fetchCatalogPage(url){
- const relays=[
-  url,
-  "https://api.allorigins.win/raw?url="+encodeURIComponent(url),
-  "https://corsproxy.io/?url="+encodeURIComponent(url)
- ];
+ const relays=[url,"https://api.allorigins.win/raw?url="+encodeURIComponent(url),"https://corsproxy.io/?url="+encodeURIComponent(url)];
  let lastError;
  for(const relay of relays){
   try{
-   const controller=new AbortController();
-   const timer=setTimeout(()=>controller.abort(),18000);
-   const response=await fetch(relay,{signal:controller.signal,cache:"no-store"});
-   clearTimeout(timer);
+   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),18000);
+   const response=await fetch(relay,{signal:controller.signal,cache:"no-store"});clearTimeout(timer);
    if(!response.ok)throw new Error("HTTP "+response.status);
-   const html=await response.text();
-   if(!html||html.length<100)throw new Error("Empty response");
+   const html=await response.text();if(!html||html.length<100)throw new Error("Empty response");
    return html;
   }catch(error){lastError=error}
  }
  throw lastError||new Error("Catalog connection failed");
 }
-
-/* Find product cards by locating headings and inspecting their parent elements. */
 function extractProducts(html,category,url){
- const doc=new DOMParser().parseFromString(html,"text/html");
- const found=[];
- const headings=doc.querySelectorAll("h1,h2,h3,h4");
-
- headings.forEach(h=>{
-  const name=(h.textContent||"").replace(/\s+/g," ").trim();
-  if(!name||name.length>130)return;
-
-  let node=h;
-  let best=null;
-
+ const doc=new DOMParser().parseFromString(html,"text/html");const found=[];
+ doc.querySelectorAll("h1,h2,h3,h4").forEach(h=>{
+  const name=(h.textContent||"").replace(/\s+/g," ").trim();if(!name||name.length>130)return;
+  let node=h,best=null;
   for(let i=0;i<7&&node;i++,node=node.parentElement){
    const text=(node.innerText||node.textContent||"").replace(/\s+/g," ").trim();
    const priceMatch=text.match(/\$\s*(\d+(?:\.\d{1,2})?)/);
-   if(priceMatch&&text.length<1800){
-    best={node,text,price:Number(priceMatch[1])};
-    break;
-   }
+   if(priceMatch&&text.length<1800){best={node,text,price:Number(priceMatch[1])};break}
   }
-
   if(!best||!Number.isFinite(best.price))return;
-
-  let image="";
-  const img=best.node.querySelector("img");
+  let image="";const img=best.node.querySelector("img");
   if(img){
-   image=img.getAttribute("src")||
-         img.getAttribute("data-src")||
-         img.getAttribute("data-lazy-src")||
-         img.getAttribute("srcset")||"";
+   image=img.getAttribute("src")||img.getAttribute("data-src")||img.getAttribute("data-lazy-src")||img.getAttribute("data-original")||img.getAttribute("srcset")||"";
    if(image&&image.includes(","))image=image.split(",")[0].trim().split(" ")[0];
-   if(image){
-    try{image=new URL(image,url).href}catch(e){image=""}
-   }
+   if(!image){const linked=img.closest("a[href]");if(linked)image=linked.getAttribute("href")||""}
   }
-
-  const idMatch=name.match(/#\s*(\d+)/);
-  const detailParts=[];
+  if(!image){
+   const links=Array.from(best.node.querySelectorAll("a[href]"));
+   const pictureLink=links.find(a=>/\.(?:png|jpe?g|gif|webp)(?:[?#].*)?$/i.test(a.getAttribute("href")||"")||/(?:imgur\.com|images\.)/i.test(a.getAttribute("href")||""));
+   if(pictureLink)image=pictureLink.getAttribute("href")||"";
+  }
+  if(image){image=image.trim();if(image.startsWith("//"))image="https:"+image;try{image=new URL(image,url).href}catch(e){image=""}}
+  const idMatch=name.match(/#\s*(\d+)/);const detailParts=[];
   const works=best.text.match(/WORKS ON\s*(.*?)(?=AVAILABLE SINCE|PRICE|\$|$)/i);
   const since=best.text.match(/AVAILABLE SINCE\s*(.*?)(?=PRICE|\$|$)/i);
   if(works&&works[1].trim())detailParts.push("WORKS ON\n"+works[1].trim());
   if(since&&since[1].trim())detailParts.push("AVAILABLE SINCE\n"+since[1].trim());
-
-  found.push({
-   id:idMatch?idMatch[1]:"",
-   name,
-   price:best.price,
-   priceText:money(best.price),
-   category,
-   detail:detailParts.join("\n\n")||"RGC Skin Collection",
-   image
-  });
+  found.push({id:idMatch?idMatch[1]:"",name,price:best.price,priceText:money(best.price),category,detail:detailParts.join("\n\n")||"RGC Skin Collection",image});
  });
-
  return found;
 }
-
-async function loadCategory(category){
- const url=SOURCE+category+"/";
- const html=await fetchCatalogPage(url);
- return extractProducts(html,category,url);
-}
-
+async function loadCategory(category){const url=SOURCE+category+"/";const html=await fetchCatalogPage(url);return extractProducts(html,category,url)}
 async function loadCatalog(){
- products=[];
- const status=document.getElementById("status");
- const failed=[];
+ products=[];const status=document.getElementById("status");const failed=[];
  status.textContent="Connecting to RGC Skin Shop...";
-
  for(const category of categories){
-  try{
-   const items=await loadCategory(category);
-   products.push(...items);
-   status.textContent=category+": "+items.length+" products found. Total: "+products.length;
-  }catch(error){
-   failed.push(category);
-   console.warn("Category failed:",category,error);
-  }
+  try{const items=await loadCategory(category);products.push(...items);status.textContent=category+": "+items.length+" products found. Total: "+products.length}
+  catch(error){failed.push(category);console.warn("Category failed:",category,error)}
  }
-
- const unique=new Map();
- products.forEach(p=>unique.set(p.category+"|"+p.name,p));
- products=Array.from(unique.values());
-
+ const unique=new Map();products.forEach(p=>unique.set(p.category+"|"+p.name,p));products=Array.from(unique.values());
  renderProducts();
-
- if(failed.length){
-  status.textContent=products.length+
-   " products loaded. Could not load: "+failed.join(", ")+
-   ". The source website or its access settings may be blocking requests.";
- }else{
-  status.textContent=products.length+" products loaded from the source catalog.";
- }
-
- if(!products.length){
-  status.textContent="The source catalog could not be retrieved. Please check the source website or its access settings.";
- }
+ if(failed.length)status.textContent=products.length+" products loaded. Could not load: "+failed.join(", ")+". The source website or its access settings may be blocking requests.";
+ else status.textContent=products.length+" products loaded from the source catalog.";
+ if(!products.length)status.textContent="The source catalog could not be retrieved. Please check the source website or its access settings.";
 }
-
 document.querySelectorAll(".category").forEach(el=>{
  el.addEventListener("click",()=>{
   document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
-  el.classList.add("active");
-  activeCategory=el.dataset.cat;
-
-  if(activeCategory==="Global Rank"||activeCategory==="Membership"){
-   document.getElementById("ranks").scrollIntoView({behavior:"smooth"});
-  }else{
-   renderProducts();
-   document.getElementById("products").scrollIntoView({behavior:"smooth"});
-  }
+  el.classList.add("active");activeCategory=el.dataset.cat;
+  if(activeCategory==="Global Rank"||activeCategory==="Membership")document.getElementById("ranks").scrollIntoView({behavior:"smooth"});
+  else{renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
  });
 });
-
 document.getElementById("search").addEventListener("input",renderProducts);
 document.getElementById("sort").addEventListener("change",renderProducts);
-
 function copyPaypal(){
  const email="Saginapraj@outlook.com";
- if(navigator.clipboard&&window.isSecureContext){
-  navigator.clipboard.writeText(email)
-   .then(()=>document.getElementById("copyMessage").textContent="PayPal email copied!")
-   .catch(()=>document.getElementById("copyMessage").textContent=email);
- }else{
-  document.getElementById("copyMessage").textContent=email;
- }
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(email).then(()=>document.getElementById("copyMessage").textContent="PayPal email copied!").catch(()=>document.getElementById("copyMessage").textContent=email);
+ else document.getElementById("copyMessage").textContent=email;
 }
-
 document.getElementById("year").textContent=new Date().getFullYear();
-renderMembers();
-renderCart();
-loadCatalog();
+renderMembers();renderCart();loadCatalog();
 </script>
 </body>
 </html>
