@@ -42,6 +42,13 @@ select{min-width:145px}
 .card-top img{width:100%;height:100%;object-fit:contain}
 .card-body{padding:14px;display:flex;flex-direction:column;flex:1;gap:8px}
 .small-label{font-size:10px;color:#aebbd0;letter-spacing:1px}
+.map-info{margin-top:2px;padding:9px 10px;background:#0b1118;border:1px solid rgba(217,173,76,.22);font-size:11px;line-height:1.55;color:#c5ccd4;min-height:48px}
+.map-info b{display:block;color:#f4d98d;font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.map-info .works-on{color:#aab4c0;font-size:10px;margin-bottom:3px}
+.map-info.unsupported b{color:#ffadad}
+.map-info.unknown b{color:#aab4c0}
+#mapFilter{min-width:170px}
+
 .card h3{margin:0;min-height:42px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .card .price{font-size:19px;color:var(--gold);font-weight:bold;margin:4px 0}
 .order{display:block;width:100%;text-align:center;background:#25334a;color:white;padding:11px;border-radius:7px;font-size:13px;font-weight:bold;margin-top:auto;border:0;cursor:pointer}
@@ -101,34 +108,6 @@ nav{gap:17px;font-weight:700;letter-spacing:.05em}nav a:hover{color:#f4d98d}
 .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.category{background:linear-gradient(140deg,#171e26,#0e1217);border:1px solid rgba(255,255,255,.1);border-radius:2px;padding:22px;transition:.2s}.category:hover,.category.active{border-color:rgba(217,173,76,.7);background:#171b20}.category small{color:var(--muted)}
 input,select{background:#10151b;border:1px solid rgba(217,173,76,.25);border-radius:3px;color:white}.card,.member,.cart,.payment,.contact{background:linear-gradient(145deg,#151b22,#0d1115);border:1px solid rgba(255,255,255,.1);border-radius:2px}.card:hover{border-color:#d9ad4c}.card-top{background:#080a0d}.price,.cart h2,.payment h2{color:#f4d98d}.order{background:#242b32;border-radius:2px}.order:hover{background:#d9ad4c;color:#17130a}.notice{background:#151b22;border-left-color:#d9ad4c;border-radius:2px}footer{background:#07090b;border-color:rgba(217,173,76,.2)}
 @media(max-width:650px){.hero{margin:15px 10px;padding:38px 18px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{align-items:flex-start;flex-direction:column}nav{flex-wrap:wrap}}
-/* HERO IMAGE VISIBILITY FIX */
-.card-top{
- height:260px;
- min-height:260px;
- padding:10px;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow:hidden;
-}
-.card-top img{
- width:100%;
- height:100%;
- max-width:100%;
- max-height:100%;
- object-fit:contain;
- object-position:center;
- display:block;
-}
-@media(max-width:750px){
- .card-top{height:220px;min-height:220px}
-}
-@media(max-width:500px){
- .card-top{height:190px;min-height:190px;padding:8px}
-}
-@media(max-width:350px){
- .card-top{height:180px;min-height:180px}
-}
 </style>
 </head>
 <body>
@@ -171,6 +150,9 @@ input,select{background:#10151b;border:1px solid rgba(217,173,76,.25);border-rad
    <option value="default">Default order</option>
    <option value="low">Price: Low to High</option>
    <option value="high">Price: High to Low</option>
+  </select>
+  <select id="mapFilter" aria-label="Filter by LoD map">
+   <option value="all">All LoD Maps</option>
   </select>
  </div>
  <div id="status">Skin catalog loading...</div>
@@ -262,11 +244,26 @@ function addCard(item){
  const price=document.createElement("div");
  price.className="price";
  price.textContent=item.priceText||money(item.price);
+ const mapInfo=document.createElement("div");
+ const noMap=!item.mapVersion||/^(none|unsupported|n\/a)$/i.test(item.mapVersion.trim());
+ mapInfo.className="map-info "+(noMap?"unsupported":item.mapVersion==="Unknown"?"unknown":"");
+ if(item.worksOn){
+  const works=document.createElement("div");
+  works.className="works-on";
+  works.textContent="Works on: "+item.worksOn;
+  mapInfo.appendChild(works);
+ }
+ const mapLabel=document.createElement("span");
+ mapLabel.textContent="LOD MAP COMPATIBILITY";
+ mapInfo.appendChild(mapLabel);
+ const mapValue=document.createElement("b");
+ mapValue.textContent=noMap?"Not supported on LoD":(item.mapVersion&&item.mapVersion!=="Unknown"?item.mapVersion:"Map information unavailable");
+ mapInfo.appendChild(mapValue);
  const btn=document.createElement("button");
  btn.className="order";
  btn.textContent="ADD TO CART +";
  btn.onclick=()=>addToCart(item);
- body.append(label,title,price,btn);
+ body.append(label,title,price,mapInfo,btn);
  card.append(top,body);
  return card;
 }
@@ -276,7 +273,8 @@ function renderProducts(){
  const term=document.getElementById("search").value.toLowerCase().trim();
  let list=products.filter(p=>
   (activeCategory==="all"||p.category===activeCategory)&&
-  (p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term))
+  (document.getElementById("mapFilter").value==="all"||p.mapVersion===document.getElementById("mapFilter").value)&&
+  (p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term)||(p.mapVersion||"").toLowerCase().includes(term)||(p.worksOn||"").toLowerCase().includes(term))
  );
  const sort=document.getElementById("sort").value;
  if(sort==="low")list.sort((a,b)=>a.price-b.price);
@@ -373,11 +371,33 @@ async function loadCategory(category){
    const img=parent.querySelector("img");
    if(img&&img.src&&!/unavailable|placeholder/i.test(img.src))image=img.src;
   }
-  found.push({name,price,priceText:money(price),category,detail:"",image});
+  // Read compatibility directly from the same product block; never guess a map version.
+  const clean=text.replace(/\s+/g," ").trim();
+  const worksMatch=clean.match(/Works\s*on\s*(.*?)\s*(?:Available\s*since|Duration|Includes|\$)/i);
+  const worksOn=worksMatch?worksMatch[1].trim().replace(/\s+/g," "):"";
+  const lodMatch=clean.match(/LoD\s*:\s*(.*?)(?:\s*(?:\$\s*\d|Request\s+Access|Duration|Includes|✦|View\s+Emoticons)|$)/i);
+  let mapVersion=lodMatch?lodMatch[1].trim().replace(/\s+/g," "):"Unknown";
+  mapVersion=mapVersion.replace(/^LoD\s*:\s*/i,"").replace(/^LoD\s*-\s*/i,"").replace(/^LoD\s+/i,"").trim();
+  if(/^(none|unsupported|unavailable|n\/a)$/i.test(mapVersion)||/LoD\s+N\/A/i.test(clean))mapVersion="None";
+  else if(mapVersion!=="Unknown"&&mapVersion)mapVersion="LoD "+mapVersion;
+  found.push({name,price,priceText:money(price),category,detail:"",image,worksOn,mapVersion});
  });
  return found;
 }
 
+function updateMapFilter(){
+ const select=document.getElementById("mapFilter");
+ const current=select.value;
+ const versions=[...new Set(products.map(p=>p.mapVersion).filter(v=>v&&v!=="Unknown"&&v!=="None"))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ select.innerHTML='<option value="all">All LoD Maps</option>';
+ versions.forEach(version=>{
+  const option=document.createElement("option");
+  option.value=version;
+  option.textContent=version;
+  select.appendChild(option);
+ });
+ if(versions.includes(current))select.value=current;
+}
 async function loadCatalog(){
  products=[];
  let failed=[];
@@ -391,6 +411,7 @@ async function loadCatalog(){
  const unique=new Map();
  products.forEach(p=>unique.set(p.category+"|"+p.name,p));
  products=Array.from(unique.values());
+ updateMapFilter();
  renderProducts();
  const status=document.getElementById("status");
  if(failed.length){
@@ -415,6 +436,7 @@ document.querySelectorAll(".category").forEach(el=>{
 });
 document.getElementById("search").addEventListener("input",renderProducts);
 document.getElementById("sort").addEventListener("change",renderProducts);
+document.getElementById("mapFilter").addEventListener("change",renderProducts);
 
 function copyPaypal(){
  const email="Saginapraj@outlook.com";
