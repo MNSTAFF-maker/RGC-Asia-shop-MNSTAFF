@@ -108,6 +108,19 @@ nav{gap:17px;font-weight:700;letter-spacing:.05em}nav a:hover{color:#f4d98d}
 .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.category{background:linear-gradient(140deg,#171e26,#0e1217);border:1px solid rgba(255,255,255,.1);border-radius:2px;padding:22px;transition:.2s}.category:hover,.category.active{border-color:rgba(217,173,76,.7);background:#171b20}.category small{color:var(--muted)}
 input,select{background:#10151b;border:1px solid rgba(217,173,76,.25);border-radius:3px;color:white}.card,.member,.cart,.payment,.contact{background:linear-gradient(145deg,#151b22,#0d1115);border:1px solid rgba(255,255,255,.1);border-radius:2px}.card:hover{border-color:#d9ad4c}.card-top{background:#080a0d}.price,.cart h2,.payment h2{color:#f4d98d}.order{background:#242b32;border-radius:2px}.order:hover{background:#d9ad4c;color:#17130a}.notice{background:#151b22;border-left-color:#d9ad4c;border-radius:2px}footer{background:#07090b;border-color:rgba(217,173,76,.2)}
 @media(max-width:650px){.hero{margin:15px 10px;padding:38px 18px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{align-items:flex-start;flex-direction:column}nav{flex-wrap:wrap}}
+
+/* Product cards: hero image on the left, details on the right */
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{flex-direction:row;align-items:stretch;min-height:178px}
+.card-top{width:138px;min-width:138px;height:auto;min-height:178px;padding:10px;display:flex;align-items:center;justify-content:center;border-right:1px solid rgba(217,173,76,.18)}
+.card-top img{width:100%;height:150px;object-fit:contain}
+.card-body{padding:13px;gap:7px;min-width:0}
+.card h3{min-height:0;font-size:15px}
+.card .price{margin:1px 0;font-size:18px}
+.map-info{min-height:0;padding:7px 9px}
+@media(max-width:760px){.products{grid-template-columns:1fr;gap:11px}.card-top{width:125px;min-width:125px;min-height:160px}.card-top img{height:138px}.card-body{padding:11px}}
+@media(max-width:420px){.card-top{width:105px;min-width:105px;min-height:150px;padding:7px}.card-top img{height:130px}.card-body{padding:9px;gap:6px}.card h3{font-size:13px}.map-info{font-size:10px}.map-info b{font-size:11px}.order{padding:9px 6px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -245,8 +258,9 @@ function addCard(item){
  price.className="price";
  price.textContent=item.priceText||money(item.price);
  const mapInfo=document.createElement("div");
- const noMap=!item.mapVersion||/^(none|unsupported|n\/a)$/i.test(item.mapVersion.trim());
- mapInfo.className="map-info "+(noMap?"unsupported":item.mapVersion==="Unknown"?"unknown":"");
+ const noMap=/^(none|unsupported|n\/a)$/i.test((item.mapVersion||"").trim());
+ const unknown=!item.mapVersion||item.mapVersion==="Unknown";
+ mapInfo.className="map-info "+(noMap?"unsupported":unknown?"unknown":"");
  if(item.worksOn){
   const works=document.createElement("div");
   works.className="works-on";
@@ -257,7 +271,7 @@ function addCard(item){
  mapLabel.textContent="LOD MAP COMPATIBILITY";
  mapInfo.appendChild(mapLabel);
  const mapValue=document.createElement("b");
- mapValue.textContent=noMap?"Not supported on LoD":(item.mapVersion&&item.mapVersion!=="Unknown"?item.mapVersion:"Map information unavailable");
+ mapValue.textContent=noMap?"Not supported on LoD":(unknown?"Map information unavailable":item.mapVersion);
  mapInfo.appendChild(mapValue);
  const btn=document.createElement("button");
  btn.className="order";
@@ -356,11 +370,17 @@ async function loadCategory(category){
  doc.querySelectorAll("h3").forEach(h=>{
   const name=h.textContent.trim();
   if(!name)return;
-  let node=h,text="";
-  for(let i=0;i<7&&node;i++,node=node.parentElement){
-   text=node.innerText||node.textContent||"";
-   if(/\$\s*\d/.test(text))break;
+  let node=h,text="",priceTextBlock="";
+  // Keep climbing until the full product card includes its LoD compatibility text.
+  for(let i=0;i<12&&node;i++,node=node.parentElement){
+   const candidate=(node.innerText||node.textContent||"").replace(/\s+/g," ").trim();
+   if(/\$\s*\d/.test(candidate))priceTextBlock=candidate;
+   if(/\$\s*\d/.test(candidate)&&/(?:LoD\s*:|Works\s*on)/i.test(candidate)){
+    text=candidate;
+    break;
+   }
   }
+  if(!text)text=priceTextBlock;
   const priceMatch=text.match(/\$\s*(\d+(?:\.\d+)?)/);
   if(!priceMatch)return;
   const price=Number(priceMatch[1]);
