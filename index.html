@@ -1,173 +1,270 @@
-8function addCard(item){
- const card=document.createElement("div");
- card.className="card";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>RGC ASIA SHOP | MNSTAFF</title>
+<style>
+:root{--bg:#090d16;--panel:#131b2b;--panel2:#192438;--gold:#e9bd55;--red:#a92335;--text:#f4f5f7;--muted:#9aa6b7;--line:#29364b;--green:#54c98b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#1b2639 0,#090d16 48%);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit}
+header{padding:28px 16px 22px;text-align:center;border-bottom:1px solid var(--line);background:#090d16dd}
+.logo{font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:800}
+h1{margin:10px 0 6px;font-size:clamp(27px,6vw,42px);letter-spacing:1px}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);font-size:13px}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:14px 10px;position:sticky;top:0;background:#090d16ed;backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
+nav a,.tab,.cart-open{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700}
+nav a:hover,.tab.active{border-color:var(--gold);color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:22px 14px 70px}
+.hero{background:linear-gradient(120deg,#18253a,#111827);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:22px}
+.hero h2{margin:0 0 8px;font-size:23px}.hero p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.hero strong{color:var(--gold)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.section-head h2{margin:0;font-size:21px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select{background:#0d1421;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:11px 12px;font-size:14px;min-width:0}
+#search{width:min(100%,260px)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.tab{cursor:pointer}.tab.active{background:#302817}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,#172236,#111927);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card-top{height:155px;background:#0d1421;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:42px;overflow:hidden}
+.card-top img{width:100%;height:100%;object-fit:contain;padding:8px}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.small-label{font-size:10px;letter-spacing:1.5px;color:var(--gold);font-weight:800;text-transform:uppercase}
+.card h3{font-size:16px;line-height:1.35;margin:0;min-height:40px}
+.price{font-size:21px;font-weight:900;color:var(--gold)}
+.map-info{font-size:11px;color:var(--muted);line-height:1.5;min-height:44px}
+.works-on{color:#c6d0df}
+.compat{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.compat span{border:1px solid #46536a;padding:3px 7px;border-radius:5px;font-size:9px;color:#d1d7e0}
+button{cursor:pointer}
+.order,.primary{border:0;background:linear-gradient(90deg,#9d2435,#c23a45);color:white;font-weight:800;border-radius:8px;padding:12px 14px;margin-top:auto}
+.order:hover,.primary:hover{filter:brightness(1.15)}
+.secondary{background:#26354b;color:white;border:1px solid #43536b;border-radius:8px;padding:10px}
+.notice{background:#111c2c;border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--muted);font-size:13px;line-height:1.5;margin:15px 0}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+#status{font-size:12px;color:var(--muted);margin:8px 0 14px}
+#cartPanel{display:none;background:#111b2b;border:1px solid var(--gold);border-radius:14px;padding:16px;margin:16px 0}
+#cartPanel.show{display:block}
+.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+.cart-row button{background:none;border:0;color:#ff8791}
+.total{display:flex;justify-content:space-between;padding:14px 0;font-weight:900;color:var(--gold)}
+footer{text-align:center;border-top:1px solid var(--line);padding:28px 12px;color:var(--muted);font-size:12px;line-height:1.8}
+footer a{color:var(--gold);text-decoration:none}
+.payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.info-card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:12px}
+.info-card h3{margin:0 0 8px;color:var(--gold);font-size:15px}.info-card p{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.copy{background:#26354b;border:1px solid #43536b;color:white;border-radius:6px;padding:7px 10px;font-size:11px}
+@media(max-width:520px){main{padding:15px 10px 50px}.hero{padding:17px}.card-top{height:135px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-body{padding:10px}.card h3{font-size:14px}.price{font-size:18px}.order{font-size:11px;padding:10px 6px}}
+</style>
+</head>
+<body>
+<header id="home">
+ <div class="logo">OFFICIAL RGC ASIA SELLER</div>
+ <h1>RGC ASIA <span>SHOP</span></h1>
+ <div class="sub">MNSTAFF · PREMIUM GAME ITEMS & MEMBERSHIPS</div>
+</header>
+<nav>
+ <a href="#home">HOME</a><a href="#products">SKINS</a><a href="#premium">MEMBERSHIPS</a><a href="#payment">PAYMENT</a><a href="#contact">CONTACT</a>
+ <button class="cart-open" onclick="toggleCart()">🛒 CART (<span id="cartCount">0</span>)</button>
+</nav>
+<main>
+ <section class="hero">
+  <h2>Welcome to <strong>MNSTAFF SHOP</strong></h2>
+  <p>Browse hero skins and premium services for RGC / LoD Asia. Add items to your cart and send your order directly to MNSTAFF through WhatsApp.</p>
+ </section>
 
- const top=document.createElement("div");
- top.className="card-top";
- top.textContent="🎮";
+ <section id="products">
+  <div class="section-head">
+   <h2>🎮 Hero Skins</h2>
+   <div class="tools"><input id="search" type="search" placeholder="Search skins..." oninput="renderProducts()"></div>
+  </div>
+  <div class="tabs" id="categoryTabs">
+   <button class="tab active" data-cat="All" onclick="setCategory('All',this)">All</button>
+   <button class="tab" data-cat="Strength" onclick="setCategory('Strength',this)">Strength</button>
+   <button class="tab" data-cat="Agility" onclick="setCategory('Agility',this)">Agility</button>
+   <button class="tab" data-cat="Intelligence" onclick="setCategory('Intelligence',this)">Intelligence</button>
+   <button class="tab" data-cat="Courier" onclick="setCategory('Courier',this)">Courier</button>
+   <button class="tab" data-cat="Announcer" onclick="setCategory('Announcer',this)">Announcer</button>
+   <button class="tab" data-cat="Effects" onclick="setCategory('Effects',this)">Effects</button>
+  </div>
+  <div id="status">Loading skin catalog…</div>
+  <div class="grid" id="productGrid"><div class="empty">Loading products…</div></div>
+  <div class="notice">Skin catalog source: RGC Skin Shop. If the source website blocks browser access, the catalog may not load; use the contact link to ask about an item.</div>
+ </section>
 
+ <section id="premium">
+  <div class="section-head"><h2>👑 Premium Memberships & Global Ranks</h2></div>
+  <div class="grid" id="premiumGrid"></div>
+ </section>
+
+ <section id="cartPanel">
+  <div class="section-head"><h2>🛒 Your Cart</h2><button class="secondary" onclick="clearCart()">Clear cart</button></div>
+  <div id="cartItems"></div>
+  <div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+  <button class="primary" style="width:100%" onclick="checkout()">ORDER VIA WHATSAPP</button>
+ </section>
+
+ <section id="payment">
+  <div class="section-head"><h2>💳 Payment Information</h2></div>
+  <div class="payment-grid">
+   <div class="info-card"><h3>PayPal</h3><p>Payment email:</p><p><strong id="paypal">Saginapraj@outlook.com</strong></p><button class="copy" onclick="copyText('Saginapraj@outlook.com')">Copy PayPal email</button></div>
+   <div class="info-card"><h3>Payment note</h3><p>After payment, send your payment confirmation and order details to MNSTAFF. Please confirm item availability before paying.</p></div>
+  </div>
+ </section>
+
+ <section id="contact">
+  <div class="section-head"><h2>📩 Contact MNSTAFF</h2></div>
+  <div class="payment-grid">
+   <div class="info-card"><h3>WhatsApp Orders</h3><p>+976 99339681</p><a href="https://wa.me/97699339681" target="_blank" rel="noopener"><button class="primary">CHAT ON WHATSAPP</button></a></div>
+   <div class="info-card"><h3>Email</h3><p>MNStaff.RankedGaming@gmail.com</p><button class="copy" onclick="copyText('MNStaff.RankedGaming@gmail.com')">Copy email</button></div>
+   <div class="info-card"><h3>Facebook</h3><p>MNSTAFF</p><a href="https://facebook.com/b.otgontulga.163664" target="_blank" rel="noopener">Contact on Facebook</a></div>
+   <div class="info-card"><h3>Discord</h3><p>MNSTAFF</p><a href="https://discord.com/users/1509482972653293600" target="_blank" rel="noopener">Open Discord profile</a></div>
+  </div>
+ </section>
+</main>
+<footer>© 2026 RGC ASIA SHOP | MNSTAFF<br>Premium items · Hero skins · Memberships</footer>
+
+<script>
+"use strict";
+const SOURCE = "https://rgcskinshop.github.io/";
+const CATEGORIES = ["Strength","Agility","Intelligence","Courier","Announcer","Effects"];
+const WHATSAPP = "97699339681";
+const premiumItems = [
+ {name:"Global Rank 1000",price:60,category:"Global Rank"},
+ {name:"Global Rank 1500",price:80,category:"Global Rank"},
+ {name:"Global Rank 2000",price:100,category:"Global Rank"},
+ {name:"Global Rank 3000",price:150,category:"Global Rank"},
+ {name:"Diamond Member — 1 Month",price:20,category:"Membership"},
+ {name:"LoD Patron",price:15,category:"Membership"},
+ {name:"Omniknight The Icebreaker",price:7,category:"Featured Skin"},
+ {name:"Mars Atlantis",price:12,category:"Featured Skin"},
+ {name:"Xmas Pudge",price:14,category:"Featured Skin"}
+];
+let products = [];
+let cart = [];
+let activeCategory = "All";
+
+function money(value){return "$"+Number(value).toFixed(2)}
+function safeText(value){return String(value||"").replace(/\s+/g," ").trim()}
+function setCategory(category,button){
+ activeCategory=category;
+ document.querySelectorAll(".tab").forEach(el=>el.classList.toggle("active",el===button));
+ renderProducts();
+}
+function addCard(item){
+ const card=document.createElement("article"); card.className="card";
+ const top=document.createElement("div"); top.className="card-top"; top.textContent="🎮";
  if(item.image){
-  const img=document.createElement("img");
-  img.src=item.image;
-  img.alt=item.name;
-  img.loading="lazy";
-  img.onerror=()=>{img.remove();top.textContent="🎮"};
-  top.textContent="";
-  top.appendChild(img);
+  const img=document.createElement("img"); img.src=item.image; img.alt=item.name; img.loading="lazy";
+  img.onerror=()=>{img.remove();top.textContent="🎮"}; top.textContent=""; top.appendChild(img);
  }
-
- const body=document.createElement("div");
- body.className="card-body";
-
- const label=document.createElement("div");
- label.className="small-label";
- label.textContent=item.category.toUpperCase();
-
- const title=document.createElement("h3");
- title.textContent=item.name;
-
- const price=document.createElement("div");
- price.className="price";
- price.textContent=item.priceText||money(item.price);
-
- const mapInfo=document.createElement("div");
- mapInfo.className="map-info";
-
- if(item.worksOn){
-  const works=document.createElement("div");
-  works.className="works-on";
-  works.textContent="Works on: "+item.worksOn;
-  mapInfo.appendChild(works);
- }
-
- const available=document.createElement("div");
- available.className="available";
- available.textContent="AVAILABLE SINCE";
- available.style.cssText="font-size:10px;color:#9aa3ad;margin-top:5px;letter-spacing:1px";
- mapInfo.appendChild(available);
-
- const version=document.createElement("b");
- version.textContent=item.availableSince||"Information unavailable";
- mapInfo.appendChild(version);
-
- const compatibility=document.createElement("div");
- compatibility.style.cssText="display:flex;gap:7px;margin-top:8px";
-
- (item.compatibility||[]).forEach(type=>{
-  const badge=document.createElement("span");
-  badge.textContent=type;
-  badge.style.cssText="border:1px solid #444;padding:4px 9px;font-size:10px;font-weight:bold;color:#c9cbd0";
-  compatibility.appendChild(badge);
- });
-
- mapInfo.appendChild(compatibility);
-
- const btn=document.createElement("button");
- btn.className="order";
- btn.textContent="ADD TO CART +";
- btn.onclick=()=>addToCart(item);
-
- body.append(label,title,price,mapInfo,btn);
- card.append(top,body);
-
- return card;
-}async function loadCategory(category){
-
- const response=await fetch(SOURCE+category+"/");
- if(!response.ok)throw new Error("Could not load "+category);
-
+ const body=document.createElement("div"); body.className="card-body";
+ const label=document.createElement("div"); label.className="small-label"; label.textContent=item.category||"Skin";
+ const title=document.createElement("h3"); title.textContent=item.name;
+ const price=document.createElement("div"); price.className="price"; price.textContent=item.priceText||money(item.price);
+ const info=document.createElement("div"); info.className="map-info";
+ if(item.worksOn){const works=document.createElement("div");works.className="works-on";works.textContent="Works on: "+item.worksOn;info.appendChild(works)}
+ const since=document.createElement("div");since.textContent="AVAILABLE SINCE";since.style.cssText="font-size:10px;color:#9aa3ad;margin-top:5px;letter-spacing:1px";info.appendChild(since);
+ const version=document.createElement("b");version.textContent=item.availableSince||"Check availability";info.appendChild(version);
+ const compatibility=document.createElement("div");compatibility.className="compat";
+ (item.compatibility||[]).forEach(type=>{const badge=document.createElement("span");badge.textContent=type;compatibility.appendChild(badge)});
+ info.appendChild(compatibility);
+ const btn=document.createElement("button");btn.className="order";btn.textContent="ADD TO CART +";btn.onclick=()=>addToCart(item);
+ body.append(label,title,price,info,btn);card.append(top,body);return card;
+}
+function renderProducts(){
+ const grid=document.getElementById("productGrid");grid.replaceChildren();
+ const query=safeText(document.getElementById("search").value).toLowerCase();
+ const shown=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&p.name.toLowerCase().includes(query));
+ if(!shown.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No skins found in this category.";grid.appendChild(empty);return}
+ shown.forEach(p=>grid.appendChild(addCard(p)));
+}
+function renderPremium(){
+ const grid=document.getElementById("premiumGrid");grid.replaceChildren();
+ premiumItems.forEach(item=>grid.appendChild(addCard({...item,priceText:money(item.price),image:"",availableSince:"Available on request",compatibility:[]})));
+}
+async function loadCategory(category){
+ const response=await fetch(SOURCE+encodeURIComponent(category)+"/");
+ if(!response.ok)throw new Error("Could not load "+category+" ("+response.status+")");
  const html=await response.text();
  const doc=new DOMParser().parseFromString(html,"text/html");
- const found=[];
-
+ const found=[];const seen=new Set();
  doc.querySelectorAll("h3").forEach(h=>{
-
-  const name=h.textContent.trim();
-  if(!name)return;
-
-  let node=h;
-  let productBlock=null;
-
-  // Find the nearest complete product block
+  const name=safeText(h.textContent);if(!name)return;
+  let node=h,block=null;
   for(let i=0;i<12&&node;i++,node=node.parentElement){
-
-   const text=(node.innerText||node.textContent||"")
-    .replace(/\s+/g," ").trim();
-
-   if(
-    /\$\s*\d/.test(text)&&
-    /Available\s+since/i.test(text)&&
-    text.length<2500
-   ){
-    productBlock=node;
-    break;
-   }
+   const text=safeText(node.innerText||node.textContent);
+   if(/\$\s*\d/.test(text)&&/Available\s+since/i.test(text)&&text.length<2500){block=node;break}
   }
-
-  if(!productBlock)return;
-
-  const clean=(productBlock.innerText||productBlock.textContent||"")
-   .replace(/\s+/g," ").trim();
-
-  const priceMatch=clean.match(/\$\s*(\d+(?:\.\d+)?)/);
-  if(!priceMatch)return;
-
-  const price=Number(priceMatch[1]);
-
-  // Works on
-  const worksMatch=clean.match(
-   /Works\s+on\s*:?\s*(.*?)(?=Available\s+since|\$)/i
-  );
-
-  const worksOn=worksMatch?worksMatch[1].trim():"";
-
-  // Available since
-  const availableMatch=clean.match(
-   /Available\s+since\s*:?\s*(.*?)(?=\$\s*\d)/i
-  );
-
-  const availableSince=availableMatch?
-   availableMatch[1].trim():"Information unavailable";
-
-  // Extract exact LoD version
-  const lodMatch=availableSince.match(
-   /LoD\s*:\s*(?:LoD\s*)?v?[\w.]+/i
-  );
-
-  const dotaMatch=availableSince.match(
-   /DotA\s+v?[\w.]+/i
-  );
-
-  const mapVersion=lodMatch?
-   "LoD "+lodMatch[0].replace(/^LoD\s*:\s*/i,"").replace(/^LoD\s*/i,""):
-   "Unknown";
-
-  // Compatibility labels
-  const compatibility=[];
-
-  if(/\bDOTA\b/i.test(clean))compatibility.push("DOTA");
-  if(/\bLOD\b/i.test(clean))compatibility.push("LOD");
-
-  // Image belonging to this product
-  const img=productBlock.querySelector("img");
-  const image=img?
-   (img.getAttribute("src")||img.getAttribute("data-src")||""):"";
-
+  if(!block)return;
+  const clean=safeText(block.innerText||block.textContent);
+  const priceMatch=clean.match(/\$\s*(\d+(?:\.\d+)?)/);if(!priceMatch)return;
+  const key=name.toLowerCase()+"|"+priceMatch[1];if(seen.has(key))return;seen.add(key);
+  const worksMatch=clean.match(/Works\s+on\s*:?\s*(.*?)(?=Available\s+since|\$)/i);
+  const availableMatch=clean.match(/Available\s+since\s*:?\s*(.*?)(?=\$\s*\d)/i);
+  const img=block.querySelector("img");
+  let image=img?(img.getAttribute("src")||img.getAttribute("data-src")||""):"";
+  if(image&&image.startsWith("//"))image="https:"+image;
+  else if(image&&image.startsWith("/"))image=new URL(image,SOURCE).href;
   found.push({
-   name,
-   price,
-   priceText:money(price),
-   category,
-   image,
-   worksOn,
-   availableSince,
-   mapVersion,
-   compatibility,
-   detail:"",
-   dotaVersion:dotaMatch?dotaMatch[0]:""
+   name,price:Number(priceMatch[1]),priceText:money(priceMatch[1]),category,
+   image,worksOn:worksMatch?safeText(worksMatch[1]):"",
+   availableSince:availableMatch?safeText(availableMatch[1]):"Information unavailable",
+   compatibility:[/\bDOTA\b/i.test(clean)?"DOTA":"",/\bLOD\b/i.test(clean)?"LOD":""].filter(Boolean)
   });
-
  });
-
  return found;
 }
+async function loadCatalog(){
+ const status=document.getElementById("status");
+ const results=await Promise.allSettled(CATEGORIES.map(loadCategory));
+ let loaded=0;let failed=[];
+ results.forEach((result,index)=>{
+  if(result.status==="fulfilled"){products.push(...result.value);loaded+=result.value.length}
+  else failed.push(CATEGORIES[index]);
+ });
+ renderProducts();
+ if(loaded){
+  status.textContent=loaded+" skins loaded from RGC Skin Shop."+(failed.length?" Could not load: "+failed.join(", ")+".":"");
+ }else{
+  status.textContent="The source catalog could not be loaded in this browser. Check your internet connection or contact MNSTAFF.";
+ }
+}
+function addToCart(item){
+ const existing=cart.find(x=>x.name===item.name);
+ if(existing)existing.qty++;else cart.push({name:item.name,price:Number(item.price),qty:1});
+ updateCart();document.getElementById("cartPanel").classList.add("show");
+}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
+ const list=document.getElementById("cartItems");list.replaceChildren();
+ if(!cart.length){const p=document.createElement("p");p.className="empty";p.textContent="Your cart is empty.";list.appendChild(p)}
+ cart.forEach((item,index)=>{
+  const row=document.createElement("div");row.className="cart-row";
+  const name=document.createElement("span");name.textContent=item.name+" × "+item.qty;
+  const right=document.createElement("span");right.textContent=money(item.price*item.qty)+" ";
+  const remove=document.createElement("button");remove.textContent="Remove";remove.onclick=()=>{cart.splice(index,1);updateCart()};
+  right.appendChild(remove);row.append(name,right);list.appendChild(row);
+ });
+ const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
+ document.getElementById("cartTotal").textContent=money(total);
+}
+function toggleCart(){document.getElementById("cartPanel").classList.toggle("show");document.getElementById("cartPanel").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function clearCart(){cart=[];updateCart()}
+function checkout(){
+ if(!cart.length){alert("Your cart is empty.");return}
+ const lines=cart.map(x=>"- "+x.name+" x"+x.qty+" = "+money(x.price*x.qty));
+ const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
+ const message="Hello MNSTAFF! I would like to place an order:\n"+lines.join("\n")+"\nTotal: "+money(total)+"\nPlease confirm availability and payment details.";
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank","noopener");
+}
+function copyText(value){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>alert("Copied!")).catch(()=>prompt("Copy this:",value))}else prompt("Copy this:",value)}
+renderPremium();updateCart();loadCatalog();
+</script>
+</body>
+</html>
