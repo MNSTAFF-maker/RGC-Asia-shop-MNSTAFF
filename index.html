@@ -2,269 +2,394 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d16">
 <title>RGC ASIA SHOP | MNSTAFF</title>
 <style>
-:root{--bg:#090d16;--panel:#131b2b;--panel2:#192438;--gold:#e9bd55;--red:#a92335;--text:#f4f5f7;--muted:#9aa6b7;--line:#29364b;--green:#54c98b}
+:root{--bg:#0b101b;--panel:#172235;--panel2:#101a2a;--line:#2b3a50;--gold:#f0c45e;--red:#c52e43;--muted:#9ba9bd;--white:#f4f6fb}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#1b2639 0,#090d16 48%);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-a{color:inherit}
-header{padding:28px 16px 22px;text-align:center;border-bottom:1px solid var(--line);background:#090d16dd}
-.logo{font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:800}
-h1{margin:10px 0 6px;font-size:clamp(27px,6vw,42px);letter-spacing:1px}
-h1 span{color:var(--gold)}
-.sub{color:var(--muted);font-size:13px}
-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:14px 10px;position:sticky;top:0;background:#090d16ed;backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
-nav a,.tab,.cart-open{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700}
-nav a:hover,.tab.active{border-color:var(--gold);color:var(--gold)}
-main{max-width:1180px;margin:auto;padding:22px 14px 70px}
-.hero{background:linear-gradient(120deg,#18253a,#111827);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:22px}
-.hero h2{margin:0 0 8px;font-size:23px}.hero p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
-.hero strong{color:var(--gold)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
-.section-head h2{margin:0;font-size:21px}
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-input,select{background:#0d1421;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:11px 12px;font-size:14px;min-width:0}
-#search{width:min(100%,260px)}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
-.tab{cursor:pointer}.tab.active{background:#302817}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
-.card{background:linear-gradient(180deg,#172236,#111927);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.card-top{height:155px;background:#0d1421;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:42px;overflow:hidden}
-.card-top img{width:100%;height:100%;object-fit:contain;padding:8px}
-.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.small-label{font-size:10px;letter-spacing:1.5px;color:var(--gold);font-weight:800;text-transform:uppercase}
-.card h3{font-size:16px;line-height:1.35;margin:0;min-height:40px}
-.price{font-size:21px;font-weight:900;color:var(--gold)}
-.map-info{font-size:11px;color:var(--muted);line-height:1.5;min-height:44px}
-.works-on{color:#c6d0df}
-.compat{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.compat span{border:1px solid #46536a;padding:3px 7px;border-radius:5px;font-size:9px;color:#d1d7e0}
-button{cursor:pointer}
-.order,.primary{border:0;background:linear-gradient(90deg,#9d2435,#c23a45);color:white;font-weight:800;border-radius:8px;padding:12px 14px;margin-top:auto}
-.order:hover,.primary:hover{filter:brightness(1.15)}
-.secondary{background:#26354b;color:white;border:1px solid #43536b;border-radius:8px;padding:10px}
-.notice{background:#111c2c;border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--muted);font-size:13px;line-height:1.5;margin:15px 0}
-.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
-#status{font-size:12px;color:var(--muted);margin:8px 0 14px}
-#cartPanel{display:none;background:#111b2b;border:1px solid var(--gold);border-radius:14px;padding:16px;margin:16px 0}
-#cartPanel.show{display:block}
-.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
-.cart-row button{background:none;border:0;color:#ff8791}
-.total{display:flex;justify-content:space-between;padding:14px 0;font-weight:900;color:var(--gold)}
-footer{text-align:center;border-top:1px solid var(--line);padding:28px 12px;color:var(--muted);font-size:12px;line-height:1.8}
-footer a{color:var(--gold);text-decoration:none}
-.payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.info-card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:12px}
-.info-card h3{margin:0 0 8px;color:var(--gold);font-size:15px}.info-card p{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.copy{background:#26354b;border:1px solid #43536b;color:white;border-radius:6px;padding:7px 10px;font-size:11px}
-@media(max-width:520px){main{padding:15px 10px 50px}.hero{padding:17px}.card-top{height:135px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-body{padding:10px}.card h3{font-size:14px}.price{font-size:18px}.order{font-size:11px;padding:10px 6px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+header{background:#070b12;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-inner{max-width:1250px;margin:auto;padding:15px 18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px;letter-spacing:.5px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#a5162b,#ed5962);display:grid;place-items:center;font-size:25px;font-weight:900}
+.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:2px;margin-top:4px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+nav a,.navbtn{background:#121c2d;border:1px solid var(--line);padding:12px 16px;border-radius:12px;font-weight:800}
+nav a:hover,.navbtn:hover{border-color:var(--gold);color:var(--gold)}
+main{max-width:1250px;margin:auto;padding:22px 18px}
+.hero{padding:35px 24px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 90% 10%,#51202c 0,#1a263c 38%,#111a2b 100%);margin-bottom:24px}
+.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 12px}
+.hero p{color:#c4cede;line-height:1.6;max-width:700px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(110deg,#a91f36,#d33a4e);color:white;font-weight:900;cursor:pointer}
+.btn.secondary{background:#17243a;border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(110deg,#b88932,#f0c45e);color:#151515}
+section{scroll-margin-top:130px;margin:28px 0}
+.section-title{font-size:29px;margin:0 0 17px}
+.muted{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+input,select{background:#091321;color:white;border:1px solid var(--line);border-radius:12px;padding:14px;outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--gold)}
+#search{width:min(100%,480px)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.filter{padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:#111b2c;color:white;font-weight:800;cursor:pointer}
+.filter.active{border-color:var(--gold);color:var(--gold);background:#2b2519}
+.status{color:var(--muted);margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.product-image{height:220px;background:#091421;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid #202d40}
+.product-image img{width:100%;height:100%;object-fit:contain;display:block}
+.image-fallback{font-size:54px;opacity:.7}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.category{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+.card h3{font-size:18px;line-height:1.4;margin:0;min-height:48px}
+.price{font-size:27px;color:var(--gold);font-weight:900}
+.details{font-size:13px;color:#aab6c8;line-height:1.6;min-height:38px}
+.card .btn{width:100%;margin-top:auto}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}
+.info-card h3{margin:0 0 10px}
+.info-card p{color:#b3bfd0;line-height:1.6}
+.price-list{display:grid;gap:10px}
+.price-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)}
+.price-row strong{color:var(--gold);white-space:nowrap}
+.cart-line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-line small{display:block;color:var(--muted);margin-top:5px}
+.cart-controls{display:flex;gap:7px;align-items:center}
+.cart-controls button{background:#26364d;border:1px solid var(--line);color:white;border-radius:8px;padding:6px 10px;cursor:pointer}
+.total{font-size:23px;font-weight:900;color:var(--gold);margin:18px 0}
+footer{border-top:1px solid var(--line);padding:25px 18px;text-align:center;color:var(--muted);line-height:1.7}
+.notice{padding:13px 15px;border:1px solid #65542d;background:#2a251a;color:#f2d58f;border-radius:12px;line-height:1.5}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--panel2);border:1px dashed var(--line);border-radius:15px}
+@media(max-width:560px){.header-inner{padding:12px}.brand{font-size:18px}nav a{padding:10px 12px;font-size:13px}main{padding:16px 12px}.hero{padding:25px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:155px}.card-body{padding:11px;gap:8px}.card h3{font-size:15px;min-height:60px}.price{font-size:22px}.details{font-size:12px}.card .btn{font-size:12px;padding:11px 6px}}
 </style>
 </head>
 <body>
-<header id="home">
- <div class="logo">OFFICIAL RGC ASIA SELLER</div>
- <h1>RGC ASIA <span>SHOP</span></h1>
- <div class="sub">MNSTAFF · PREMIUM GAME ITEMS & MEMBERSHIPS</div>
+<header>
+ <div class="header-inner">
+  <div class="brand"><div class="logo">M</div><div>RGC ASIA SHOP<small>OFFICIAL SELLER · MNSTAFF</small></div></div>
+  <nav>
+   <a href="#home">HOME</a><a href="#skins">SKINS</a><a href="#memberships">MEMBERSHIPS</a>
+   <a href="#payment">PAYMENT</a><a href="#contact">CONTACT</a><a href="#cart">🛒 CART (<span id="cart-count">0</span>)</a>
+  </nav>
+ </div>
 </header>
-<nav>
- <a href="#home">HOME</a><a href="#products">SKINS</a><a href="#premium">MEMBERSHIPS</a><a href="#payment">PAYMENT</a><a href="#contact">CONTACT</a>
- <button class="cart-open" onclick="toggleCart()">🛒 CART (<span id="cartCount">0</span>)</button>
-</nav>
 <main>
- <section class="hero">
-  <h2>Welcome to <strong>MNSTAFF SHOP</strong></h2>
-  <p>Browse hero skins and premium services for RGC / LoD Asia. Add items to your cart and send your order directly to MNSTAFF through WhatsApp.</p>
+ <section id="home" class="hero">
+  <h1>👑 RGC ASIA SHOP</h1>
+  <p>Premium Hero Skins, Diamond Membership, LoD Patron and Global Ranks. Browse the catalog, add items to your cart and contact MNSTAFF to place an order.</p>
+  <div class="hero-actions"><a class="btn gold" href="#skins">BROWSE SKINS</a><a class="btn secondary" href="#memberships">MEMBERSHIPS & RANKS</a></div>
  </section>
 
- <section id="products">
-  <div class="section-head">
-   <h2>🎮 Hero Skins</h2>
-   <div class="tools"><input id="search" type="search" placeholder="Search skins..." oninput="renderProducts()"></div>
+ <section id="skins">
+  <h2 class="section-title">🎮 Hero Skins</h2>
+  <input id="search" type="search" placeholder="Search skins..." autocomplete="off">
+  <div class="filters" id="filters">
+   <button class="filter active" data-category="All">All</button>
+   <button class="filter" data-category="Strength">Strength</button>
+   <button class="filter" data-category="Agility">Agility</button>
+   <button class="filter" data-category="Intelligence">Intelligence</button>
+   <button class="filter" data-category="Courier">Courier</button>
+   <button class="filter" data-category="Announcer">Announcer</button>
+   <button class="filter" data-category="Effects">Effects</button>
   </div>
-  <div class="tabs" id="categoryTabs">
-   <button class="tab active" data-cat="All" onclick="setCategory('All',this)">All</button>
-   <button class="tab" data-cat="Strength" onclick="setCategory('Strength',this)">Strength</button>
-   <button class="tab" data-cat="Agility" onclick="setCategory('Agility',this)">Agility</button>
-   <button class="tab" data-cat="Intelligence" onclick="setCategory('Intelligence',this)">Intelligence</button>
-   <button class="tab" data-cat="Courier" onclick="setCategory('Courier',this)">Courier</button>
-   <button class="tab" data-cat="Announcer" onclick="setCategory('Announcer',this)">Announcer</button>
-   <button class="tab" data-cat="Effects" onclick="setCategory('Effects',this)">Effects</button>
+  <div id="skin-status" class="status">Loading skins from RGC Skin Shop…</div>
+  <div id="skin-grid" class="grid"></div>
+ </section>
+
+ <section id="memberships">
+  <h2 class="section-title">💎 Memberships & Global Ranks</h2>
+  <div class="two-col">
+   <article class="info-card"><h3>💎 Diamond Member</h3><p>Monthly Diamond Membership.</p><div class="price">$20.00 / month</div><button class="btn add-special" data-name="Diamond Member" data-price="20">ADD TO CART +</button></article>
+   <article class="info-card"><h3>🔥 LoD Patron</h3><p>LoD Patron access. Access setting: setaccess 215.</p><div class="price">$15.00</div><button class="btn add-special" data-name="LoD Patron" data-price="15">ADD TO CART +</button></article>
   </div>
-  <div id="status">Loading skin catalog…</div>
-  <div class="grid" id="productGrid"><div class="empty">Loading products…</div></div>
-  <div class="notice">Skin catalog source: RGC Skin Shop. If the source website blocks browser access, the catalog may not load; use the contact link to ask about an item.</div>
- </section>
-
- <section id="premium">
-  <div class="section-head"><h2>👑 Premium Memberships & Global Ranks</h2></div>
-  <div class="grid" id="premiumGrid"></div>
- </section>
-
- <section id="cartPanel">
-  <div class="section-head"><h2>🛒 Your Cart</h2><button class="secondary" onclick="clearCart()">Clear cart</button></div>
-  <div id="cartItems"></div>
-  <div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div>
-  <button class="primary" style="width:100%" onclick="checkout()">ORDER VIA WHATSAPP</button>
+  <div class="info-card" style="margin-top:15px">
+   <h3>🏆 Global Ranks</h3>
+   <div class="price-list">
+    <div class="price-row"><span>Global Rank 1000</span><strong>$60.00</strong></div>
+    <div class="price-row"><span>Global Rank 1500</span><strong>$80.00</strong></div>
+    <div class="price-row"><span>Global Rank 2000</span><strong>$100.00</strong></div>
+    <div class="price-row"><span>Global Rank 3000</span><strong>$150.00</strong></div>
+   </div>
+   <div class="toolbar">
+    <select id="rank-select"><option value="1000|60">Global Rank 1000 — $60</option><option value="1500|80">Global Rank 1500 — $80</option><option value="2000|100">Global Rank 2000 — $100</option><option value="3000|150">Global Rank 3000 — $150</option></select>
+    <button class="btn" id="add-rank">ADD TO CART +</button>
+   </div>
+  </div>
  </section>
 
  <section id="payment">
-  <div class="section-head"><h2>💳 Payment Information</h2></div>
-  <div class="payment-grid">
-   <div class="info-card"><h3>PayPal</h3><p>Payment email:</p><p><strong id="paypal">Saginapraj@outlook.com</strong></p><button class="copy" onclick="copyText('Saginapraj@outlook.com')">Copy PayPal email</button></div>
-   <div class="info-card"><h3>Payment note</h3><p>After payment, send your payment confirmation and order details to MNSTAFF. Please confirm item availability before paying.</p></div>
+  <h2 class="section-title">💳 Payment</h2>
+  <div class="two-col">
+   <div class="info-card"><h3>PayPal</h3><p>PayPal payment email:</p><strong style="color:var(--gold)">Saginapraj@outlook.com</strong><p>Copy the payment email and complete your payment through PayPal.</p><button class="btn secondary" id="copy-paypal">COPY PAYPAL EMAIL</button></div>
+   <div class="info-card"><h3>Order & Payment Notes</h3><p>Send your cart details to MNSTAFF first. Confirm the final amount and payment method before paying.</p><div class="notice">Please include your RGC username and the items you ordered when contacting the shop.</div></div>
   </div>
  </section>
 
  <section id="contact">
-  <div class="section-head"><h2>📩 Contact MNSTAFF</h2></div>
-  <div class="payment-grid">
-   <div class="info-card"><h3>WhatsApp Orders</h3><p>+976 99339681</p><a href="https://wa.me/97699339681" target="_blank" rel="noopener"><button class="primary">CHAT ON WHATSAPP</button></a></div>
-   <div class="info-card"><h3>Email</h3><p>MNStaff.RankedGaming@gmail.com</p><button class="copy" onclick="copyText('MNStaff.RankedGaming@gmail.com')">Copy email</button></div>
-   <div class="info-card"><h3>Facebook</h3><p>MNSTAFF</p><a href="https://facebook.com/b.otgontulga.163664" target="_blank" rel="noopener">Contact on Facebook</a></div>
-   <div class="info-card"><h3>Discord</h3><p>MNSTAFF</p><a href="https://discord.com/users/1509482972653293600" target="_blank" rel="noopener">Open Discord profile</a></div>
+  <h2 class="section-title">📩 Contact MNSTAFF</h2>
+  <div class="two-col">
+   <div class="info-card"><h3>WhatsApp</h3><p>For orders and questions.</p><a class="btn" href="https://wa.me/97699339681" target="_blank" rel="noopener">MESSAGE ON WHATSAPP</a></div>
+   <div class="info-card"><h3>Email</h3><p>MNStaff.RankedGaming@gmail.com</p><a class="btn secondary" href="mailto:MNStaff.RankedGaming@gmail.com">SEND EMAIL</a></div>
+   <div class="info-card"><h3>Facebook</h3><p>Contact MNSTAFF on Facebook.</p><a class="btn secondary" href="https://facebook.com/b.otgontulga.163664" target="_blank" rel="noopener">OPEN FACEBOOK</a></div>
+   <div class="info-card"><h3>Discord</h3><p>MNSTAFF Discord profile.</p><a class="btn secondary" href="https://discord.com/users/1509482972653293600" target="_blank" rel="noopener">OPEN DISCORD</a></div>
+  </div>
+ </section>
+
+ <section id="cart">
+  <h2 class="section-title">🛒 Your Cart</h2>
+  <div class="info-card">
+   <div id="cart-items"><div class="empty">Your cart is empty.</div></div>
+   <div class="total" id="cart-total">Total: $0.00</div>
+   <div class="toolbar"><button class="btn" id="checkout">ORDER VIA WHATSAPP</button><button class="btn secondary" id="clear-cart">CLEAR CART</button></div>
   </div>
  </section>
 </main>
-<footer>© 2026 RGC ASIA SHOP | MNSTAFF<br>Premium items · Hero skins · Memberships</footer>
+<footer>© 2026 RGC ASIA SHOP | MNSTAFF<br>Official seller · Thank you for supporting the LoD Asia community.</footer>
 
 <script>
 "use strict";
 const SOURCE = "https://rgcskinshop.github.io/";
 const CATEGORIES = ["Strength","Agility","Intelligence","Courier","Announcer","Effects"];
-const WHATSAPP = "97699339681";
-const premiumItems = [
- {name:"Global Rank 1000",price:60,category:"Global Rank"},
- {name:"Global Rank 1500",price:80,category:"Global Rank"},
- {name:"Global Rank 2000",price:100,category:"Global Rank"},
- {name:"Global Rank 3000",price:150,category:"Global Rank"},
- {name:"Diamond Member — 1 Month",price:20,category:"Membership"},
- {name:"LoD Patron",price:15,category:"Membership"},
- {name:"Omniknight The Icebreaker",price:7,category:"Featured Skin"},
- {name:"Mars Atlantis",price:12,category:"Featured Skin"},
- {name:"Xmas Pudge",price:14,category:"Featured Skin"}
-];
+const FIXED_PRICES = {
+ "#1000 Omniknight the Icebreaker":7,
+ "#1000 Omniknight The Icebreaker":7,
+ "#99 Mars Atlantis":12,
+ "#104 Xmas Pudge":14
+};
 let products = [];
-let cart = [];
 let activeCategory = "All";
+let cart = [];
 
-function money(value){return "$"+Number(value).toFixed(2)}
-function safeText(value){return String(value||"").replace(/\s+/g," ").trim()}
-function setCategory(category,button){
- activeCategory=category;
- document.querySelectorAll(".tab").forEach(el=>el.classList.toggle("active",el===button));
- renderProducts();
+const $ = id => document.getElementById(id);
+const money = n => "$" + Number(n).toFixed(2);
+
+function cleanText(value){
+ return (value || "").replace(/\s+/g," ").trim();
 }
-function addCard(item){
- const card=document.createElement("article"); card.className="card";
- const top=document.createElement("div"); top.className="card-top"; top.textContent="🎮";
- if(item.image){
-  const img=document.createElement("img"); img.src=item.image; img.alt=item.name; img.loading="lazy";
-  img.onerror=()=>{img.remove();top.textContent="🎮"}; top.textContent=""; top.appendChild(img);
+function absoluteImage(raw, category){
+ if(!raw) return "";
+ try{
+  const url = new URL(raw, SOURCE + category + "/");
+  if(url.protocol !== "http:" && url.protocol !== "https:") return "";
+  return url.href;
+ }catch(e){ return ""; }
+}
+function getPrice(name){
+ const normalized = cleanText(name).toLowerCase();
+ for(const [key,value] of Object.entries(FIXED_PRICES)){
+  if(normalized === key.toLowerCase()) return value;
  }
- const body=document.createElement("div"); body.className="card-body";
- const label=document.createElement("div"); label.className="small-label"; label.textContent=item.category||"Skin";
- const title=document.createElement("h3"); title.textContent=item.name;
- const price=document.createElement("div"); price.className="price"; price.textContent=item.priceText||money(item.price);
- const info=document.createElement("div"); info.className="map-info";
- if(item.worksOn){const works=document.createElement("div");works.className="works-on";works.textContent="Works on: "+item.worksOn;info.appendChild(works)}
- const since=document.createElement("div");since.textContent="AVAILABLE SINCE";since.style.cssText="font-size:10px;color:#9aa3ad;margin-top:5px;letter-spacing:1px";info.appendChild(since);
- const version=document.createElement("b");version.textContent=item.availableSince||"Check availability";info.appendChild(version);
- const compatibility=document.createElement("div");compatibility.className="compat";
- (item.compatibility||[]).forEach(type=>{const badge=document.createElement("span");badge.textContent=type;compatibility.appendChild(badge)});
- info.appendChild(compatibility);
- const btn=document.createElement("button");btn.className="order";btn.textContent="ADD TO CART +";btn.onclick=()=>addToCart(item);
- body.append(label,title,price,info,btn);card.append(top,body);return card;
+ return null;
 }
-function renderProducts(){
- const grid=document.getElementById("productGrid");grid.replaceChildren();
- const query=safeText(document.getElementById("search").value).toLowerCase();
- const shown=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&p.name.toLowerCase().includes(query));
- if(!shown.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No skins found in this category.";grid.appendChild(empty);return}
- shown.forEach(p=>grid.appendChild(addCard(p)));
-}
-function renderPremium(){
- const grid=document.getElementById("premiumGrid");grid.replaceChildren();
- premiumItems.forEach(item=>grid.appendChild(addCard({...item,priceText:money(item.price),image:"",availableSince:"Available on request",compatibility:[]})));
-}
-async function loadCategory(category){
- const response=await fetch(SOURCE+encodeURIComponent(category)+"/");
- if(!response.ok)throw new Error("Could not load "+category+" ("+response.status+")");
- const html=await response.text();
- const doc=new DOMParser().parseFromString(html,"text/html");
- const found=[];const seen=new Set();
- doc.querySelectorAll("h3").forEach(h=>{
-  const name=safeText(h.textContent);if(!name)return;
-  let node=h,block=null;
-  for(let i=0;i<12&&node;i++,node=node.parentElement){
-   const text=safeText(node.innerText||node.textContent);
-   if(/\$\s*\d/.test(text)&&/Available\s+since/i.test(text)&&text.length<2500){block=node;break}
+function extractProducts(doc, category){
+ const found = [];
+ const seen = new Set();
+ const imageNodes = [...doc.querySelectorAll("img")];
+ for(const img of imageNodes){
+  const raw = img.getAttribute("src") ||
+   img.getAttribute("data-src") ||
+   img.getAttribute("data-lazy-src") ||
+   img.getAttribute("data-original") ||
+   img.getAttribute("data-original-src") || "";
+  const image = absoluteImage(raw, category);
+  if(!image) continue;
+
+  let container = img.closest("article, .card, .product, .item, li, .col, [class*='product'], [class*='skin']");
+  if(!container) container = img.parentElement?.parentElement || img.parentElement;
+  if(!container) continue;
+
+  let name = "";
+  const heading = container.querySelector("h1,h2,h3,h4,h5,strong,b,.title,.name,[class*='title'],[class*='name']");
+  if(heading) name = cleanText(heading.textContent);
+  if(!name) name = cleanText(img.getAttribute("alt"));
+  if(!name) {
+   const lines = cleanText(container.innerText).split(/[\n|]/).map(cleanText).filter(Boolean);
+   name = lines.find(x => x.length > 2 && x.length < 100 && !/download|view|details|price/i.test(x)) || "";
   }
-  if(!block)return;
-  const clean=safeText(block.innerText||block.textContent);
-  const priceMatch=clean.match(/\$\s*(\d+(?:\.\d+)?)/);if(!priceMatch)return;
-  const key=name.toLowerCase()+"|"+priceMatch[1];if(seen.has(key))return;seen.add(key);
-  const worksMatch=clean.match(/Works\s+on\s*:?\s*(.*?)(?=Available\s+since|\$)/i);
-  const availableMatch=clean.match(/Available\s+since\s*:?\s*(.*?)(?=\$\s*\d)/i);
-  const img=block.querySelector("img");
-  let image=img?(img.getAttribute("src")||img.getAttribute("data-src")||""):"";
-  if(image&&image.startsWith("//"))image="https:"+image;
-  else if(image&&image.startsWith("/"))image=new URL(image,SOURCE).href;
+  if(!name || name.length < 2) continue;
+  const key = (category + "|" + name).toLowerCase();
+  if(seen.has(key)) continue;
+  seen.add(key);
+
+  const textContent = cleanText(container.innerText);
+  const priceMatch = textContent.match(/\$\s*(\d+(?:\.\d{1,2})?)/);
+  const fixedPrice = getPrice(name);
+  const price = fixedPrice !== null ? fixedPrice : (priceMatch ? Number(priceMatch[1]) : null);
   found.push({
-   name,price:Number(priceMatch[1]),priceText:money(priceMatch[1]),category,
-   image,worksOn:worksMatch?safeText(worksMatch[1]):"",
-   availableSince:availableMatch?safeText(availableMatch[1]):"Information unavailable",
-   compatibility:[/\bDOTA\b/i.test(clean)?"DOTA":"",/\bLOD\b/i.test(clean)?"LOD":""].filter(Boolean)
+   id: category + "-" + found.length + "-" + name,
+   name, category, image, price,
+   details: textContent.slice(0,240)
   });
- });
+ }
  return found;
 }
-async function loadCatalog(){
- const status=document.getElementById("status");
- const results=await Promise.allSettled(CATEGORIES.map(loadCategory));
- let loaded=0;let failed=[];
+async function fetchCategory(category){
+ const url = SOURCE + category + "/";
+ const response = await fetch(url, {cache:"no-store"});
+ if(!response.ok) throw new Error("HTTP " + response.status);
+ const html = await response.text();
+ const doc = new DOMParser().parseFromString(html,"text/html");
+ return extractProducts(doc,category);
+}
+async function loadSkins(){
+ const status = $("skin-status");
+ status.textContent = "Loading catalog from RGC Skin Shop…";
+ const results = await Promise.allSettled(CATEGORIES.map(fetchCategory));
+ products = [];
+ let failed = [];
  results.forEach((result,index)=>{
-  if(result.status==="fulfilled"){products.push(...result.value);loaded+=result.value.length}
+  if(result.status === "fulfilled") products.push(...result.value);
   else failed.push(CATEGORIES[index]);
  });
  renderProducts();
- if(loaded){
-  status.textContent=loaded+" skins loaded from RGC Skin Shop."+(failed.length?" Could not load: "+failed.join(", ")+".":"");
+ if(products.length){
+  status.textContent = products.length + " skins loaded from RGC Skin Shop." +
+   (failed.length ? " Some categories could not load: " + failed.join(", ") + "." : "");
  }else{
-  status.textContent="The source catalog could not be loaded in this browser. Check your internet connection or contact MNSTAFF.";
+  status.textContent = "The source catalog could not be loaded in this browser. Please refresh or check the source site connection.";
  }
 }
-function addToCart(item){
- const existing=cart.find(x=>x.name===item.name);
- if(existing)existing.qty++;else cart.push({name:item.name,price:Number(item.price),qty:1});
- updateCart();document.getElementById("cartPanel").classList.add("show");
-}
-function updateCart(){
- document.getElementById("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
- const list=document.getElementById("cartItems");list.replaceChildren();
- if(!cart.length){const p=document.createElement("p");p.className="empty";p.textContent="Your cart is empty.";list.appendChild(p)}
- cart.forEach((item,index)=>{
-  const row=document.createElement("div");row.className="cart-row";
-  const name=document.createElement("span");name.textContent=item.name+" × "+item.qty;
-  const right=document.createElement("span");right.textContent=money(item.price*item.qty)+" ";
-  const remove=document.createElement("button");remove.textContent="Remove";remove.onclick=()=>{cart.splice(index,1);updateCart()};
-  right.appendChild(remove);row.append(name,right);list.appendChild(row);
+function renderProducts(){
+ const grid = $("skin-grid");
+ const query = $("search").value.toLowerCase().trim();
+ const list = products.filter(p=>
+  (activeCategory === "All" || p.category === activeCategory) &&
+  (p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query))
+ );
+ grid.innerHTML = "";
+ if(!list.length){
+  grid.innerHTML = '<div class="empty" style="grid-column:1/-1">No skins found. Try another search or category.</div>';
+  return;
+ }
+ list.forEach(product=>{
+  const card = document.createElement("article");
+  card.className = "card";
+  const imageBox = document.createElement("div");
+  imageBox.className = "product-image";
+  const image = document.createElement("img");
+  image.src = product.image;
+  image.alt = product.name;
+  image.loading = "lazy";
+  image.onerror = () => {
+   image.remove();
+   const fallback = document.createElement("div");
+   fallback.className = "image-fallback";
+   fallback.textContent = "🎮";
+   imageBox.appendChild(fallback);
+  };
+  imageBox.appendChild(image);
+
+  const body = document.createElement("div");
+  body.className = "card-body";
+  const category = document.createElement("div");
+  category.className = "category";
+  category.textContent = product.category;
+  const title = document.createElement("h3");
+  title.textContent = product.name;
+  const price = document.createElement("div");
+  price.className = "price";
+  price.textContent = product.price === null ? "Contact for price" : money(product.price);
+  const detail = document.createElement("div");
+  detail.className = "details";
+  detail.textContent = product.price === null ? "Ask MNSTAFF for current price and availability." : "Premium RGC skin · Add to cart to order.";
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = "ADD TO CART +";
+  button.addEventListener("click",()=>addToCart(product.name,product.price,product.category));
+  body.append(category,title,price,detail,button);
+  card.append(imageBox,body);
+  grid.appendChild(card);
  });
- const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
- document.getElementById("cartTotal").textContent=money(total);
 }
-function toggleCart(){document.getElementById("cartPanel").classList.toggle("show");document.getElementById("cartPanel").scrollIntoView({behavior:"smooth",block:"nearest"})}
-function clearCart(){cart=[];updateCart()}
-function checkout(){
- if(!cart.length){alert("Your cart is empty.");return}
- const lines=cart.map(x=>"- "+x.name+" x"+x.qty+" = "+money(x.price*x.qty));
- const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
- const message="Hello MNSTAFF! I would like to place an order:\n"+lines.join("\n")+"\nTotal: "+money(total)+"\nPlease confirm availability and payment details.";
- window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank","noopener");
+function addToCart(name,price,category="Shop item"){
+ const existing = cart.find(item=>item.name===name);
+ if(existing) existing.qty++;
+ else cart.push({name,price,category,qty:1});
+ renderCart();
 }
-function copyText(value){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>alert("Copied!")).catch(()=>prompt("Copy this:",value))}else prompt("Copy this:",value)}
-renderPremium();updateCart();loadCatalog();
+function renderCart(){
+ $("cart-count").textContent = cart.reduce((sum,item)=>sum+item.qty,0);
+ const box = $("cart-items");
+ box.innerHTML = "";
+ if(!cart.length){
+  box.innerHTML = '<div class="empty">Your cart is empty.</div>';
+  $("cart-total").textContent = "Total: $0.00";
+  return;
+ }
+ let total = 0, unknown = false;
+ cart.forEach((item,index)=>{
+  if(item.price === null) unknown = true;
+  else total += item.price * item.qty;
+  const row = document.createElement("div");
+  row.className = "cart-line";
+  const info = document.createElement("div");
+  const name = document.createElement("strong");
+  name.textContent = item.name;
+  const sub = document.createElement("small");
+  sub.textContent = item.category + " · " + (item.price === null ? "Price to confirm" : money(item.price));
+  info.append(name,sub);
+  const controls = document.createElement("div");
+  controls.className = "cart-controls";
+  const minus = document.createElement("button");
+  minus.textContent = "−";
+  minus.onclick = ()=>{item.qty--;if(item.qty<=0)cart.splice(index,1);renderCart();};
+  const qty = document.createElement("span");
+  qty.textContent = item.qty;
+  const plus = document.createElement("button");
+  plus.textContent = "+";
+  plus.onclick = ()=>{item.qty++;renderCart();};
+  const remove = document.createElement("button");
+  remove.textContent = "×";
+  remove.onclick = ()=>{cart.splice(index,1);renderCart();};
+  controls.append(minus,qty,plus,remove);
+  row.append(info,controls);
+  box.appendChild(row);
+ });
+ $("cart-total").textContent = "Total: " + money(total) + (unknown ? " + items pending price confirmation" : "");
+}
+function cartMessage(){
+ if(!cart.length) return "";
+ const lines = cart.map(item=>"- "+item.name+" x"+item.qty+" ("+(item.price===null?"price to confirm":money(item.price))+")");
+ const total = cart.reduce((sum,item)=>sum+(item.price===null?0:item.price*item.qty),0);
+ const unknown = cart.some(item=>item.price===null);
+ return "Hello MNSTAFF! I would like to order:\n"+lines.join("\n")+"\nTotal: "+money(total)+(unknown?" + items pending price confirmation":"")+"\nRGC username: ";
+}
+document.querySelectorAll(".filter").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  activeCategory = button.dataset.category;
+  renderProducts();
+ });
+});
+$("search").addEventListener("input",renderProducts);
+document.querySelectorAll(".add-special").forEach(button=>{
+ button.addEventListener("click",()=>addToCart(button.dataset.name,Number(button.dataset.price),"Membership"));
+});
+$("add-rank").addEventListener("click",()=>{
+ const [rank,price] = $("rank-select").value.split("|");
+ addToCart("Global Rank "+rank,Number(price),"Global Rank");
+});
+$("clear-cart").addEventListener("click",()=>{cart=[];renderCart();});
+$("checkout").addEventListener("click",()=>{
+ if(!cart.length){alert("Your cart is empty.");return;}
+ const url = "https://wa.me/97699339681?text="+encodeURIComponent(cartMessage());
+ window.open(url,"_blank","noopener");
+});
+$("copy-paypal").addEventListener("click",async()=>{
+ try{
+  await navigator.clipboard.writeText("Saginapraj@outlook.com");
+  $("copy-paypal").textContent = "COPIED!";
+ }catch(e){
+  alert("PayPal email: Saginapraj@outlook.com");
+ }
+});
+loadSkins();
 </script>
 </body>
 </html>
