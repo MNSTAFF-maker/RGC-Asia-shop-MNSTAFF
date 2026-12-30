@@ -54,13 +54,21 @@ input:focus,select:focus{border-color:var(--gold)}#search{width:min(100%,480px)}
 footer{border-top:1px solid var(--line);padding:25px 18px;text-align:center;color:var(--muted);line-height:1.7}
 .notice{padding:13px 15px;border:1px solid #65542d;background:#2a251a;color:#f2d58f;border-radius:12px;line-height:1.5}
 .empty{padding:28px;text-align:center;color:var(--muted);background:#101a2a;border:1px dashed var(--line);border-radius:15px}
+
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.map-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.map-card h3{margin:0 0 9px;color:var(--gold)}
+.map-card p{color:#bdc8d8;line-height:1.6;margin:8px 0}
+.map-value{display:block;background:#091321;border:1px solid var(--line);border-radius:10px;padding:12px;color:#fff;font-weight:800;overflow-wrap:anywhere}
+.map-note{margin-top:14px;padding:14px;border-left:3px solid var(--gold);background:#242316;color:#f0d994;border-radius:8px;line-height:1.6}
+
 @media(max-width:560px){.header-inner{padding:12px}.brand{font-size:18px}nav a{padding:10px 12px;font-size:13px}main{padding:16px 12px}.hero{padding:25px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:155px}.card-body{padding:11px;gap:8px}.card h3{font-size:15px;min-height:60px}.price{font-size:22px}.details{font-size:12px}.card .btn{font-size:12px;padding:11px 6px}}
 </style>
 </head>
 <body>
 <header><div class="header-inner">
  <div class="brand"><div class="logo">M</div><div>RGC ASIA SHOP<small>OFFICIAL SELLER · MNSTAFF</small></div></div>
- <nav><a href="#home">HOME</a><a href="#skins">SKINS</a><a href="#memberships">MEMBERSHIPS</a><a href="#payment">PAYMENT</a><a href="#contact">CONTACT</a><a href="#cart">🛒 CART (<span id="cart-count">0</span>)</a></nav>
+ <nav><a href="#home">HOME</a><a href="#skins">SKINS</a><a href="#memberships">MEMBERSHIPS</a><a href="#map-guide">MAP GUIDE</a><a href="#payment">PAYMENT</a><a href="#contact">CONTACT</a><a href="#cart">🛒 CART (<span id="cart-count">0</span>)</a></nav>
 </div></header>
 <main>
 <section id="home" class="hero">
@@ -88,6 +96,43 @@ footer{border-top:1px solid var(--line);padding:25px 18px;text-align:center;colo
   <div class="toolbar"><select id="rank-select"><option value="1000|60">Global Rank 1000 — $60</option><option value="1500|80">Global Rank 1500 — $80</option><option value="2000|100">Global Rank 2000 — $100</option><option value="3000|150">Global Rank 3000 — $150</option></select><button class="btn" id="add-rank">ADD TO CART +</button></div>
  </div>
 </section>
+
+<section id="map-guide">
+ <h2 class="section-title">🗺️ DotA / LoD Map Guide</h2>
+ <p class="muted">Map versions and access settings for RGC Asia players. Check the correct map version before joining a game or using a skin.</p>
+ <div class="map-grid">
+  <article class="map-card">
+   <h3>⚔️ DotA Allstars</h3>
+   <p><strong>Supported map version</strong></p>
+   <span class="map-value">DotA 6.90b1</span>
+   <p>Use the DotA map version shown here when checking skin compatibility.</p>
+  </article>
+  <article class="map-card">
+   <h3>🌀 Legends of DotA (LoD)</h3>
+   <p><strong>LoD map version</strong></p>
+   <span class="map-value">LoD v6.85p7.1</span>
+   <p>Some skins may have different compatibility depending on the LoD map version.</p>
+  </article>
+  <article class="map-card">
+   <h3>🎮 LoD Asia Map Setting</h3>
+   <p><strong>Map setting command</strong></p>
+   <span class="map-value" id="map-command">setmap 88d2</span>
+   <button class="btn secondary" id="copy-map-command" type="button">COPY MAP COMMAND</button>
+   <p>Use the map setting provided for the LoD Asia room.</p>
+  </article>
+  <article class="map-card">
+   <h3>👑 LoD Patron Access</h3>
+   <p><strong>Access setting</strong></p>
+   <span class="map-value" id="access-command">setaccess 215</span>
+   <button class="btn secondary" id="copy-access-command" type="button">COPY ACCESS COMMAND</button>
+   <p>LoD Patron access setting. Confirm access with the room administrator if it does not activate.</p>
+  </article>
+ </div>
+ <div class="map-note">
+  <strong>Important:</strong> DotA and LoD are different map modes. Check the “Available Since” information on each skin and make sure your game is using the matching map version. Map versions and room settings may be updated by RGC/LoD administrators.
+ </div>
+</section>
+
 <section id="payment"><h2 class="section-title">💳 Payment</h2><div class="two-col">
  <div class="info-card"><h3>PayPal</h3><p>PayPal payment email:</p><strong style="color:var(--gold)">Saginapraj@outlook.com</strong><p>Copy the payment email and complete your payment through PayPal.</p><button class="btn secondary" id="copy-paypal">COPY PAYPAL EMAIL</button></div>
  <div class="info-card"><h3>Order & Payment Notes</h3><p>Send your cart details to MNSTAFF first. Confirm the final amount and payment method before paying.</p><div class="notice">Please include your RGC username and the items you ordered when contacting the shop.</div></div>
@@ -302,6 +347,22 @@ $("copy-paypal").addEventListener("click",async()=>{
  catch(e){alert("PayPal email: Saginapraj@outlook.com");}
 });
 renderCart();
+
+function copyTextValue(value, button){
+ const done = () => {
+  const old = button.textContent;
+  button.textContent = "COPIED!";
+  setTimeout(() => button.textContent = old, 1600);
+ };
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(value).then(done).catch(()=>alert("Copy this command: " + value));
+ }else{
+  alert("Copy this command: " + value);
+ }
+}
+$("copy-map-command").addEventListener("click",()=>copyTextValue("setmap 88d2",$("copy-map-command")));
+$("copy-access-command").addEventListener("click",()=>copyTextValue("setaccess 215",$("copy-access-command")));
+
 loadSkins();
 </script>
 </body>
