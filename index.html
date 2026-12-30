@@ -1,25 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
+<title>RGC ASIA SHOP | MNSTAFF</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#0b101b;--panel:#172235;--line:#2b3a50;--gold:#f0c45e;--red:#c52e43;--muted:#9ba9bd;--white:#f4f6fb}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+header{background:#070b12;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-inner{max-width:1250px;margin:auto;padding:15px 18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#a5162b,#ed5962);display:grid;place-items:center;font-size:25px}
+.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:2px;margin-top:4px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+nav a{background:#121c2d;border:1px solid var(--line);padding:12px 16px;border-radius:12px;font-weight:800}
+nav a:hover{border-color:var(--gold);color:var(--gold)}
+main{max-width:1250px;margin:auto;padding:22px 18px}
+.hero{padding:35px 24px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 90% 10%,#51202c 0,#1a263c 38%,#111a2b 100%);margin-bottom:24px}
+.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 12px}.hero p{color:#c4cede;line-height:1.6;max-width:700px}
+.hero-actions,.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(110deg,#a91f36,#d33a4e);color:white;font-weight:900;cursor:pointer}
+.btn.secondary{background:#17243a;border:1px solid var(--line)}.btn.gold{background:linear-gradient(110deg,#b88932,#f0c45e);color:#151515}
+section{scroll-margin-top:135px;margin:28px 0}.section-title{font-size:29px;margin:0 0 17px}
+.muted{color:var(--muted)}input,select{background:#091321;color:white;border:1px solid var(--line);border-radius:12px;padding:14px;outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--gold)}#search{width:min(100%,480px)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.filter{padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:#111b2c;color:white;font-weight:800;cursor:pointer}
+.filter.active{border-color:var(--gold);color:var(--gold);background:#2b2519}
+.status{color:var(--muted);margin:15px 0;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.product-image{height:220px;background:#091421;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid #202d40}
+.product-image img{width:100%;height:100%;object-fit:contain;display:block}.image-fallback{font-size:54px;opacity:.7}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.category{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+.card h3{font-size:18px;line-height:1.4;margin:0;min-height:48px}
+.price{font-size:27px;color:var(--gold);font-weight:900}
+.details{font-size:13px;color:#aab6c8;line-height:1.6;min-height:38px}
+.card .btn{width:100%;margin-top:auto}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}
+.info-card h3{margin:0 0 10px}.info-card p{color:#b3bfd0;line-height:1.6}
+.price-list{display:grid;gap:10px}.price-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)}
+.price-row strong{color:var(--gold);white-space:nowrap}
+.cart-line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-line small{display:block;color:var(--muted);margin-top:5px}
+.cart-controls{display:flex;gap:7px;align-items:center}
+.cart-controls button{background:#26364d;border:1px solid var(--line);color:white;border-radius:8px;padding:6px 10px;cursor:pointer}
+.total{font-size:23px;font-weight:900;color:var(--gold);margin:18px 0}
+footer{border-top:1px solid var(--line);padding:25px 18px;text-align:center;color:var(--muted);line-height:1.7}
+.notice{padding:13px 15px;border:1px solid #65542d;background:#2a251a;color:#f2d58f;border-radius:12px;line-height:1.5}
+.empty{padding:28px;text-align:center;color:var(--muted);background:#101a2a;border:1px dashed var(--line);border-radius:15px}
 
-let image="";
-let parent=h.parentElement;
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.map-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.map-card h3{margin:0 0 9px;color:var(--gold)}
+.map-card p{color:#bdc8d8;line-height:1.6;margin:8px 0}
+.map-value{display:block;background:#091321;border:1px solid var(--line);border-radius:10px;padding:12px;color:#fff;font-weight:800;overflow-wrap:anywhere}
+.map-note{margin-top:14px;padding:14px;border-left:3px solid var(--gold);background:#242316;color:#f0d994;border-radius:8px;line-height:1.6}
 
-for(let i=0;i<7 && parent && !image;i++,parent=parent.parentElement){
-  const imgs=parent.querySelectorAll("img");
+@media(max-width:560px){.header-inner{padding:12px}.brand{font-size:18px}nav a{padding:10px 12px;font-size:13px}main{padding:16px 12px}.hero{padding:25px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:155px}.card-body{padding:11px;gap:8px}.card h3{font-size:15px;min-height:60px}.price{font-size:22px}.details{font-size:12px}.card .btn{font-size:12px;padding:11px 6px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+ <div class="brand"><div class="logo">M</div><div>RGC ASIA SHOP<small>OFFICIAL SELLER · MNSTAFF</small></div></div>
+ <nav><a href="#home">HOME</a><a href="#skins">SKINS</a><a href="#memberships">MEMBERSHIPS</a><a href="#map-guide">MAP GUIDE</a><a href="#payment">PAYMENT</a><a href="#contact">CONTACT</a><a href="#cart">🛒 CART (<span id="cart-count">0</span>)</a></nav>
+</div></header>
+<main>
+<section id="home" class="hero">
+ <h1>👑 RGC ASIA SHOP</h1>
+ <p>Premium Hero Skins, Diamond Membership, LoD Patron and Global Ranks. Browse the catalog, add items to your cart and contact MNSTAFF to place an order.</p>
+ <div class="hero-actions"><a class="btn gold" href="#skins">BROWSE SKINS</a><a class="btn secondary" href="#memberships">MEMBERSHIPS & RANKS</a></div>
+</section>
+<section id="skins">
+ <h2 class="section-title">🎮 Hero Skins</h2>
+ <input id="search" type="search" placeholder="Search skins..." autocomplete="off">
+ <div class="filters" id="filters">
+  <button class="filter active" data-category="All">All</button><button class="filter" data-category="Strength">Strength</button><button class="filter" data-category="Agility">Agility</button><button class="filter" data-category="Intelligence">Intelligence</button><button class="filter" data-category="Courier">Courier</button><button class="filter" data-category="Announcer">Announcer</button><button class="filter" data-category="Effects">Effects</button>
+ </div>
+ <div id="skin-status" class="status">Loading skins and original prices…</div>
+ <div id="skin-grid" class="grid"></div>
+</section>
+<section id="memberships">
+ <h2 class="section-title">💎 Memberships & Global Ranks</h2>
+ <div class="two-col">
+  <article class="info-card"><h3>💎 Diamond Member</h3><p>Monthly Diamond Membership.</p><div class="price">$20.00 / month</div><button class="btn add-special" data-name="Diamond Member" data-price="20">ADD TO CART +</button></article>
+  <article class="info-card"><h3>🔥 LoD Patron</h3><p>LoD Patron access. Access setting: setaccess 215.</p><div class="price">$15.00</div><button class="btn add-special" data-name="LoD Patron" data-price="15">ADD TO CART +</button></article>
+ </div>
+ <div class="info-card" style="margin-top:15px"><h3>🏆 Global Ranks</h3>
+  <div class="price-list"><div class="price-row"><span>Global Rank 1000</span><strong>$60.00</strong></div><div class="price-row"><span>Global Rank 1500</span><strong>$80.00</strong></div><div class="price-row"><span>Global Rank 2000</span><strong>$100.00</strong></div><div class="price-row"><span>Global Rank 3000</span><strong>$150.00</strong></div></div>
+  <div class="toolbar"><select id="rank-select"><option value="1000|60">Global Rank 1000 — $60</option><option value="1500|80">Global Rank 1500 — $80</option><option value="2000|100">Global Rank 2000 — $100</option><option value="3000|150">Global Rank 3000 — $150</option></select><button class="btn" id="add-rank">ADD TO CART +</button></div>
+ </div>
+</section>
 
-  for(const img of imgs){
-    const candidates=[
-      img.getAttribute("data-src"),
-      img.getAttribute("data-lazy-src"),
-      img.getAttribute("data-original"),
-      img.getAttribute("src")
-    ];
+<section id="map-guide">
+ <h2 class="section-title">🗺️ DotA / LoD Map Guide</h2>
+ <p class="muted">Map versions and access settings for RGC Asia players. Check the correct map version before joining a game or using a skin.</p>
+ <div class="map-grid">
+  <article class="map-card">
+   <h3>⚔️ DotA Allstars</h3>
+   <p><strong>Supported map version</strong></p>
+   <span class="map-value">DotA 6.90b1</span>
+   <p>Use the DotA map version shown here when checking skin compatibility.</p>
+  </article>
+  <article class="map-card">
+   <h3>🌀 Legends of DotA (LoD)</h3>
+   <p><strong>LoD map version</strong></p>
+   <span class="map-value">LoD v6.85p7.1</span>
+   <p>Some skins may have different compatibility depending on the LoD map version.</p>
+  </article>
+  <article class="map-card">
+   <h3>🎮 LoD Asia Map Setting</h3>
+   <p><strong>Map setting command</strong></p>
+   <span class="map-value" id="map-command">setmap 88d2</span>
+   <button class="btn secondary" id="copy-map-command" type="button">COPY MAP COMMAND</button>
+   <p>Use the map setting provided for the LoD Asia room.</p>
+  </article>
+  <article class="map-card">
+   <h3>👑 LoD Patron Access</h3>
+   <p><strong>Access setting</strong></p>
+   <span class="map-value" id="access-command">setaccess 215</span>
+   <button class="btn secondary" id="copy-access-command" type="button">COPY ACCESS COMMAND</button>
+   <p>LoD Patron access setting. Confirm access with the room administrator if it does not activate.</p>
+  </article>
+ </div>
+ <div class="map-note">
+  <strong>Important:</strong> DotA and LoD are different map modes. Check the “Available Since” information on each skin and make sure your game is using the matching map version. Map versions and room settings may be updated by RGC/LoD administrators.
+ </div>
+</section>
 
-    for(const raw of candidates){
-      if(!raw || raw.startsWith("data:")) continue;
-      if(/placeholder|unavailable|loading/i.test(raw)) continue;
+<section id="payment"><h2 class="section-title">💳 Payment</h2><div class="two-col">
+ <div class="info-card"><h3>PayPal</h3><p>PayPal payment email:</p><strong style="color:var(--gold)">Saginapraj@outlook.com</strong><p>Copy the payment email and complete your payment through PayPal.</p><button class="btn secondary" id="copy-paypal">COPY PAYPAL EMAIL</button></div>
+ <div class="info-card"><h3>Order & Payment Notes</h3><p>Send your cart details to MNSTAFF first. Confirm the final amount and payment method before paying.</p><div class="notice">Please include your RGC username and the items you ordered when contacting the shop.</div></div>
+</div></section>
+<section id="contact"><h2 class="section-title">📩 Contact MNSTAFF</h2><div class="two-col">
+ <div class="info-card"><h3>WhatsApp</h3><p>+976 99339681</p><a class="btn" href="https://wa.me/97699339681" target="_blank" rel="noopener">MESSAGE ON WHATSAPP</a></div>
+ <div class="info-card"><h3>Email</h3><p>MNStaff.RankedGaming@gmail.com</p><a class="btn secondary" href="mailto:MNStaff.RankedGaming@gmail.com">SEND EMAIL</a></div>
+ <div class="info-card"><h3>Facebook</h3><p>Contact MNSTAFF on Facebook.</p><a class="btn secondary" href="https://facebook.com/b.otgontulga.163664" target="_blank" rel="noopener">OPEN FACEBOOK</a></div>
+ <div class="info-card"><h3>Discord</h3><p>MNSTAFF Discord profile.</p><a class="btn secondary" href="https://discord.com/users/1509482972653293600" target="_blank" rel="noopener">OPEN DISCORD</a></div>
+</div></section>
+<section id="cart"><h2 class="section-title">🛒 Your Cart</h2><div class="info-card">
+ <div id="cart-items"><div class="empty">Your cart is empty.</div></div><div class="total" id="cart-total">Total: $0.00</div>
+ <div class="toolbar"><button class="btn" id="checkout">ORDER VIA WHATSAPP</button><button class="btn secondary" id="clear-cart">CLEAR CART</button></div>
+</div></section>
+</main>
+<footer>© 2026 RGC ASIA SHOP | MNSTAFF<br>Official seller · Thank you for supporting the LoD Asia community.</footer>
+<script>
+"use strict";
 
-      image=absoluteUrl(raw,pageUrl);
-      if(image) break;
-    }
-    if(image) break;
-  }
+/* The original price catalog and the working image catalog are read separately.
+   Prices use the same ancestor-search method from the user's original index.html. */
+const PRICE_SOURCE = "https://minergc.github.io/rgcskinshop/";
+const IMAGE_SOURCE = "https://rgcskinshop.github.io/";
+const CATEGORIES = ["Strength","Agility","Intelligence","Courier","Announcer","Effects"];
+const FIXED_PRICES = {
+ "#1000 Omniknight the Icebreaker":7,
+ "#1000 Omniknight The Icebreaker":7,
+ "#99 Mars Atlantis":12,
+ "#104 Xmas Pudge":14
+};
+let products = [];
+let cart = [];
+let activeCategory = "All";
+const $ = id => document.getElementById(id);
+const money = n => "$" + Number(n).toFixed(2);
+const clean = s => (s || "").replace(/\s+/g," ").trim();
+function fixedPrice(name){
+ const n=clean(name).toLowerCase();
+ for(const [k,v] of Object.entries(FIXED_PRICES)) if(n===k.toLowerCase()) return v;
+ return null;
 }
+function absoluteUrl(raw,base){
+ if(!raw) return "";
+ try{const u=new URL(raw,base);return /^https?:$/.test(u.protocol)?u.href:"";}catch(e){return "";}
+}
+
+/* Exact price-reading approach recovered from the original shop index.html:
+   locate each h3, inspect its parent and up to six more ancestors for "$ price". */
+function parseCatalogPage(html, category, pageUrl, includeUnpriced){
+ const doc=new DOMParser().parseFromString(html,"text/html");
+ const found=[];
+ const headings=[...doc.querySelectorAll("h3")];
+ headings.forEach(h=>{
+  const name=clean(h.textContent);
+  if(!name) return;
+  let text="", node=h;
+  for(let i=0;i<7 && node;i++,node=node.parentElement){
+   text=node.innerText || node.textContent || "";
+   if(/\$\s*\d/.test(text)) break;
+  }
+  const match=text.match(/\$\s*(\d+(?:\.\d{1,2})?)/);
+  let price=match ? Number(match[1]) : null;
+  const forced=fixedPrice(name);
+  if(forced!==null) price=forced;
+  if(price===null && !includeUnpriced) return;
+  if(price!==null && !Number.isFinite(price)) return;
+
+  let image="";
+  let parent=h.parentElement;
+  for(let i=0;i<7 && parent && !image;i++,parent=parent.parentElement){
+   const img=parent.querySelector("img");
+   if(img){
+    const raw=img.getAttribute("src") || img.getAttribute("data-src") ||
+      img.getAttribute("data-lazy-src") || img.getAttribute("data-original") || "";
+    if(raw && !raw.startsWith("data:") && !/unavailable|placeholder/i.test(raw)){
+     image=absoluteUrl(raw,pageUrl);
+    }
+   }
+  }
+  found.push({name,price,category,image,details:""});
+ });
+ return found;
+}
+async function fetchPage(base,category,includeUnpriced){
+ const url=base+category+"/";
+ const response=await fetch(url,{cache:"no-store"});
+ if(!response.ok) throw new Error("HTTP "+response.status+" at "+url);
+ const html=await response.text();
+ return parseCatalogPage(html,category,url,includeUnpriced);
+}
+function normalizeName(name){return clean(name).toLowerCase().replace(/[’‘]/g,"'");}
+async function loadCategory(category){
+ const status=$("skin-status");
+ const [priceResult,imageResult]=await Promise.allSettled([
+  fetchPage(PRICE_SOURCE,category,false),
+  fetchPage(IMAGE_SOURCE,category,true)
+ ]);
+ const byName=new Map();
+ if(priceResult.status==="fulfilled"){
+  priceResult.value.forEach(p=>byName.set(normalizeName(p.name),p));
+ }
+ if(imageResult.status==="fulfilled"){
+  imageResult.value.forEach(p=>{
+   const key=normalizeName(p.name);
+   const old=byName.get(key);
+   if(old){
+    if(!old.image) old.image=p.image;
+    if(old.price===null && p.price!==null) old.price=p.price;
+   }else byName.set(key,p);
+  });
+ }
+ if(priceResult.status==="rejected" && imageResult.status==="rejected"){
+  throw new Error("Could not read "+category);
+ }
+ return [...byName.values()];
+}
+async function loadSkins(){
+ $("skin-status").textContent="Loading original skin names, prices and images…";
+ const results=await Promise.allSettled(CATEGORIES.map(loadCategory));
+ products=[];
+ const failed=[];
+ results.forEach((r,i)=>{
+  if(r.status==="fulfilled") products.push(...r.value);
+  else failed.push(CATEGORIES[i]);
+ });
+ const unique=new Map();
+ products.forEach(p=>{
+  const key=p.category+"|"+normalizeName(p.name);
+  if(!unique.has(key)) unique.set(key,p);
+  else{
+   const old=unique.get(key);
+   if(!old.image && p.image) old.image=p.image;
+   if(old.price===null && p.price!==null) old.price=p.price;
+  }
+ });
+ products=[...unique.values()];
+ renderProducts();
+ const priced=products.filter(p=>p.price!==null).length;
+ $("skin-status").textContent=products.length+" skins loaded · "+priced+" prices read from the original price catalog."+
+  (failed.length ? " Could not load: "+failed.join(", ")+".":"");
+}
+function renderProducts(){
+ const grid=$("skin-grid"), query=$("search").value.toLowerCase().trim();
+ const list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&
+  (p.name.toLowerCase().includes(query)||p.category.toLowerCase().includes(query)));
+ grid.innerHTML="";
+ if(!list.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">No skins found. Try another search or category.</div>';return;}
+ list.forEach(p=>{
+  const card=document.createElement("article");card.className="card";
+  const imageBox=document.createElement("div");imageBox.className="product-image";
+  if(p.image){
+   const img=document.createElement("img");img.src=p.image;img.alt=p.name;img.loading="lazy";
+   img.onerror=()=>{img.remove();const f=document.createElement("div");f.className="image-fallback";f.textContent="🎮";imageBox.appendChild(f);};
+   imageBox.appendChild(img);
+  }else{const f=document.createElement("div");f.className="image-fallback";f.textContent="🎮";imageBox.appendChild(f);}
+  const body=document.createElement("div");body.className="card-body";
+  const cat=document.createElement("div");cat.className="category";cat.textContent=p.category;
+  const title=document.createElement("h3");title.textContent=p.name;
+  const price=document.createElement("div");price.className="price";
+  price.textContent=p.price===null?"Price not found in source":money(p.price);
+  const details=document.createElement("div");details.className="details";
+  details.textContent=p.price===null?"Please contact MNSTAFF to confirm this item's price.":"Premium RGC skin · Price from original catalog.";
+  const btn=document.createElement("button");btn.className="btn";btn.textContent="ADD TO CART +";
+  btn.disabled=p.price===null;btn.style.opacity=p.price===null?".55":"1";
+  btn.addEventListener("click",()=>addToCart(p.name,p.price,p.category));
+  body.append(cat,title,price,details,btn);card.append(imageBox,body);grid.appendChild(card);
+ });
+}
+function addToCart(name,price,category){
+ if(price===null){alert("This product has no readable price in the source catalog.");return;}
+ const old=cart.find(x=>x.name===name);
+ if(old)old.qty++;else cart.push({name,price,category,qty:1});
+ renderCart();
+}
+function renderCart(){
+ $("cart-count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ const box=$("cart-items");box.innerHTML="";
+ if(!cart.length){box.innerHTML='<div class="empty">Your cart is empty.</div>';$("cart-total").textContent="Total: $0.00";return;}
+ let total=0;
+ cart.forEach((item,i)=>{
+  total+=item.price*item.qty;
+  const row=document.createElement("div");row.className="cart-line";
+  const info=document.createElement("div");const name=document.createElement("strong");name.textContent=item.name;
+  const sub=document.createElement("small");sub.textContent=item.category+" · "+money(item.price)+" each";info.append(name,sub);
+  const controls=document.createElement("div");controls.className="cart-controls";
+  const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>{item.qty--;if(item.qty<=0)cart.splice(i,1);renderCart();};
+  const qty=document.createElement("span");qty.textContent=item.qty;
+  const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>{item.qty++;renderCart();};
+  const remove=document.createElement("button");remove.textContent="×";remove.onclick=()=>{cart.splice(i,1);renderCart();};
+  controls.append(minus,qty,plus,remove);row.append(info,controls);box.appendChild(row);
+ });
+ $("cart-total").textContent="Total: "+money(total);
+}
+function checkout(){
+ if(!cart.length){alert("Your cart is empty.");return;}
+ const lines=cart.map(x=>"- "+x.name+" x"+x.qty+" — "+money(x.price*x.qty));
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const message="Hello MNSTAFF! I would like to order:\n"+lines.join("\n")+"\nTotal: "+money(total)+"\nRGC username: ";
+ window.open("https://wa.me/97699339681?text="+encodeURIComponent(message),"_blank","noopener");
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");activeCategory=b.dataset.category;renderProducts();
+}));
+$("search").addEventListener("input",renderProducts);
+document.querySelectorAll(".add-special").forEach(b=>b.addEventListener("click",()=>addToCart(b.dataset.name,Number(b.dataset.price),"Membership")));
+$("add-rank").addEventListener("click",()=>{const [rank,price]=$("rank-select").value.split("|");addToCart("Global Rank "+rank,Number(price),"Global Rank");});
+$("clear-cart").addEventListener("click",()=>{cart=[];renderCart();});
+$("checkout").addEventListener("click",checkout);
+$("copy-paypal").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText("Saginapraj@outlook.com");$("copy-paypal").textContent="COPIED!";}
+ catch(e){alert("PayPal email: Saginapraj@outlook.com");}
+});
+renderCart();
+
+function copyTextValue(value, button){
+ const done = () => {
+  const old = button.textContent;
+  button.textContent = "COPIED!";
+  setTimeout(() => button.textContent = old, 1600);
+ };
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(value).then(done).catch(()=>alert("Copy this command: " + value));
+ }else{
+  alert("Copy this command: " + value);
+ }
+}
+$("copy-map-command").addEventListener("click",()=>copyTextValue("setmap 88d2",$("copy-map-command")));
+$("copy-access-command").addEventListener("click",()=>copyTextValue("setaccess 215",$("copy-access-command")));
+
+loadSkins();
+</script>
+</body>
+</html>
